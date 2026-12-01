@@ -66,7 +66,7 @@ const WORLD_MUSIC = { dorsal: 'cove' };
 // the mountains", "use it for seafoam", and Wholesome
 // for the Squvannahs.
 const LEVEL_MUSIC = { 'magenta-2': 'caverns' };
-const WORLD_MUSIC_NOW = { cumulus: 'rainforest', magenta: 'mountains', seafoam: 'shores', squvannahs: 'savannah' };
+const WORLD_MUSIC_NOW = { cumulus: 'rainforest', canopy: 'rainforest', magenta: 'mountains', seafoam: 'shores', squvannahs: 'savannah' };
 export const musicFor = (levelId, layout) =>
   LEVEL_MUSIC[levelId] || WORLD_MUSIC_NOW[String(levelId || '').split('-')[0]] ||
   (layout && layout.explore && WORLD_MUSIC[String(levelId || '').split('-')[0]]) || 'main';

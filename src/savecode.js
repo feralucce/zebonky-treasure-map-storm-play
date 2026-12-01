@@ -20,22 +20,30 @@
 // reordered), or when more is packed in (the shop): old links then say so
 // instead of loading the wrong levels.
 
-import { LEVELS, PATHS, START_NODE, PLAY_BIOMES } from './data/world.js?v=bb8c89c';
-import { state, pathKey } from './state.js?v=bb8c89c';
-import { bankFor, questionKey } from './data/questions.js?v=bb8c89c';
-import { LETTERS, FLAG_KEYS } from './paws.js?v=bb8c89c';
+import { LEVELS, PATHS, START_NODE, PLAY_BIOMES } from './data/world.js?v=5382f49';
+import { state, pathKey } from './state.js?v=5382f49';
+import { bankFor, questionKey } from './data/questions.js?v=5382f49';
+import { LETTERS, FLAG_KEYS } from './paws.js?v=5382f49';
 
 // 3 added the answered questions; 4 the currency and its level rewards
 // (the user, 2026-10-30); 5 Z paw prints in their place (2026-11-05: no
 // currency, two time tiers per level). Version 2 to 4 links still load
-// (4's rewards as paws, its currency dropped).
-const VERSION = 5;
+// (4's rewards as paws, its currency dropped). 6: Storm Canopy's five
+// levels and its question bank (2026-12-01); a link from before has the
+// 25 levels and five banks without them, and state.splitCanopy moves its
+// old Rainforest 5 (the Storm Canopy level then) to Canopy 1.
+const VERSION = 6;
 // Version 4's reward bits, in its order.
 const V4_KEYS = ['letters', 'nodamage', 'fed', 'questions', 'bonus', 'secret'];
 const BANDS = ['junior', 'explorer', 'pioneer'];
 const FILE_TAG = 'zebonky-treasure-map-storm';
 const FILE_NAME = 'zebonky-treasure-map-save.json';
 const ORDER = Object.keys(LEVELS);
+// Links before version 6: no canopy levels, no canopy bank.
+const ORDER_V5 = ORDER.filter((id) => LEVELS[id].biome !== 'canopy');
+const BIOMES_V5 = PLAY_BIOMES.filter((b) => b !== 'canopy');
+const orderFor = (version) => (version >= 6 ? ORDER : ORDER_V5);
+const biomesFor = (version) => (version >= 6 ? PLAY_BIOMES : BIOMES_V5);
 
 // ---------- packing a save into a short link ----------
 
@@ -87,9 +95,9 @@ const DIFF_OF = ['explorer', 'junior', 'pioneer', 'explorer'];
 
 // The answered questions as bits: each band, each playable biome, one bit per
 // question of its bank in bank order.
-function answeredBytes(data) {
+function answeredBytes(data, biomes = PLAY_BIOMES) {
   const bits = [];
-  BANDS.forEach((band) => PLAY_BIOMES.forEach((b) => {
+  BANDS.forEach((band) => biomes.forEach((b) => {
     const have = new Set(((data.answered || {})[band] || {})[b] || []);
     bankFor(b, band).forEach((q) => bits.push(have.has(questionKey(q)) ? 1 : 0));
   }));
@@ -100,10 +108,10 @@ function answeredBytes(data) {
   return bytes;
 }
 
-function readAnswered(bytes) {
+function readAnswered(bytes, biomes = PLAY_BIOMES) {
   const answered = {};
   let i = 0;
-  BANDS.forEach((band) => PLAY_BIOMES.forEach((b) => {
+  BANDS.forEach((band) => biomes.forEach((b) => {
     const keys = bankFor(b, band).filter(() => {
       const on = (bytes[i >> 3] >> (i & 7)) & 1;
       i += 1;
@@ -142,6 +150,7 @@ function rewardBytes(data) {
 // Reads rewardBytes back from bytes[at]; returns { rewardsBy, end } or null.
 // A version 4 link has the currency first (skipped) and three bytes a row.
 function readRewards(bytes, at, version) {
+  const ORDER = orderFor(version);
   let i = at;
   const take = () => (i < bytes.length ? bytes[i++] : -1);
   if (version === 4 && (take() < 0 || take() < 0)) return null;
@@ -177,8 +186,10 @@ export function packSave(data = state.data) {
 export function unpackSave(letters) {
   const bytes = letters && fromB64(String(letters));
   if (!bytes || bytes.length < 2) return { ok: false, reason: "That save link doesn't work." };
-  if (![2, 3, 4, VERSION].includes(bytes[0])) return { ok: false, reason: 'That save is from another version of the game.' };
-  const tally = bytes[0] === 2 ? 0 : answeredBytes(state.blank()).length;
+  if (![2, 3, 4, 5, VERSION].includes(bytes[0])) return { ok: false, reason: 'That save is from another version of the game.' };
+  const ORDER = orderFor(bytes[0]);
+  const biomes = biomesFor(bytes[0]);
+  const tally = bytes[0] === 2 ? 0 : answeredBytes(state.blank(), biomes).length;
   const cut = { ok: false, reason: "That save link doesn't work. It may have been cut short." };
   if (check(bytes.slice(0, -1)) !== bytes[bytes.length - 1]) return cut;
   let rewards = null;
@@ -203,8 +214,10 @@ export function unpackSave(letters) {
   data.walked = open;
   data.at = ORDER[bytes[1 + ORDER.length] & 63] || START_NODE;
   data.difficulty = DIFF_OF[bytes[1 + ORDER.length] >> 6];
-  if (tally) data.answered = readAnswered(bytes.slice(2 + ORDER.length, 2 + ORDER.length + tally));
+  if (tally) data.answered = readAnswered(bytes.slice(2 + ORDER.length, 2 + ORDER.length + tally), biomes);
   if (rewards) data.rewardsBy = rewards.rewardsBy;
+  // An older link still has Storm Canopy as Rainforest 5 (state.splitCanopy).
+  data.canopySplit = bytes[0] >= 6;
   return { ok: true, data };
 }
 

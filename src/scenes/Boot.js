@@ -1,14 +1,14 @@
-import { ARTSETS, texKey } from '../data/artsets.js?v=bb8c89c';
-import { BONUS_ROOMS } from '../data/bonusRooms.js?v=bb8c89c';
-import { testParams, DRAWN } from '../data/levels.js?v=bb8c89c';
-import { playableLevelId, BIOMES, MAP_W, MAP_H } from '../data/world.js?v=bb8c89c';
-import { CHARACTERS } from '../data/characters.js?v=bb8c89c';
-import { state } from '../state.js?v=bb8c89c';
-import { COLORS, heading, text } from '../theme.js?v=bb8c89c';
-import { showcaseData, showcaseArtset } from '../showcase.js?v=bb8c89c';
-import { explorerTourData, tourArtset, loadTourStrips } from '../explorerTour.js?v=bb8c89c';
-import { BUILD } from '../version.js?v=bb8c89c';
-import { METERS } from '../zmeter.js?v=bb8c89c';
+import { ARTSETS, texKey } from '../data/artsets.js?v=5382f49';
+import { BONUS_ROOMS } from '../data/bonusRooms.js?v=5382f49';
+import { testParams, DRAWN } from '../data/levels.js?v=5382f49';
+import { playableLevelId, BIOMES, MAP_W, MAP_H } from '../data/world.js?v=5382f49';
+import { CHARACTERS } from '../data/characters.js?v=5382f49';
+import { state } from '../state.js?v=5382f49';
+import { COLORS, heading, text } from '../theme.js?v=5382f49';
+import { showcaseData, showcaseArtset } from '../showcase.js?v=5382f49';
+import { explorerTourData, tourArtset, loadTourStrips } from '../explorerTour.js?v=5382f49';
+import { BUILD } from '../version.js?v=5382f49';
+import { METERS } from '../zmeter.js?v=5382f49';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -267,7 +267,7 @@ export class BootScene extends Phaser.Scene {
     const unlockDemo = new URLSearchParams(window.location.search).get('unlockdemo');
     if (unlockDemo) {
       if (unlockDemo === 'all') state.startTour();
-      else state.startDemo(unlockDemo === 'cumulus' ? 'cumulus' : 'dorsal');
+      else state.startDemo(['cumulus', 'canopy'].includes(unlockDemo) ? unlockDemo : 'dorsal');
       this.scene.start('Overworld');
       return;
     }

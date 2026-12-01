@@ -20,9 +20,9 @@
 // replay can't farm them. The score cards are scenes/LevelEnd.js and
 // BonusRoom.js endCard (pawCard below draws both).
 
-import { state } from './state.js?v=bb8c89c';
-import { COLORS, heading, text } from './theme.js?v=bb8c89c';
-import { audio } from './audio.js?v=bb8c89c';
+import { state } from './state.js?v=5382f49';
+import { COLORS, heading, text } from './theme.js?v=5382f49';
+import { audio } from './audio.js?v=5382f49';
 
 export const LETTERS = 'ZEBONKY';
 

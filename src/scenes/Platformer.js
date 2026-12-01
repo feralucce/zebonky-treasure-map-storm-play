@@ -2,24 +2,24 @@
 // from assets/svg/. Uses the level contract in levelApi.js, so the map,
 // quiz and save flow all work exactly as they will in the finished game.
 
-import { LEVELS, MAP_W, MAP_H } from '../data/world.js?v=bb8c89c';
-import { TILE, layoutFor } from '../data/levels.js?v=bb8c89c';
-import { state } from '../state.js?v=bb8c89c';
-import { COLORS, heading, text } from '../theme.js?v=bb8c89c';
-import { TOUCH_ONLY } from '../touch.js?v=bb8c89c';
-import { buildDpad } from '../dpad.js?v=bb8c89c';
-import { bonusRoomFor } from '../data/bonusRooms.js?v=bb8c89c';
-import { startQuiz, finishLevel, leaveLevel } from '../levelApi.js?v=bb8c89c';
-import { TERRAIN_SETS, texKey, pick, tileHash, solidRole, roleFiles, platformRole, BLOCKS, BLOCK_COLORS, BLOCKS_SKY } from '../data/artsets.js?v=bb8c89c';
-import { WildZebonky, GuideZebonky, zebonkyArt, ensureAnims, GRASS_SINK, LAND_DEPTH, WATER_DEPTH, layerFor } from '../actors.js?v=bb8c89c';
-import { makeNav } from '../pathing.js?v=bb8c89c';
-import { startQuestionRun } from '../data/questions.js?v=bb8c89c';
-import { audio, musicFor, musicButton, soundButton, fullscreenButton } from '../audio.js?v=bb8c89c';
-import { Companion } from '../companion.js?v=bb8c89c';
-import { startShowcase } from '../showcase.js?v=bb8c89c';
-import { startExplorerTour } from '../explorerTour.js?v=bb8c89c';
-import { addPortalWarp } from '../portalWarp.js?v=bb8c89c';
-import { LETTERS, lettersFound, findLetter, allLetters, clock } from '../paws.js?v=bb8c89c';
+import { LEVELS, MAP_W, MAP_H } from '../data/world.js?v=5382f49';
+import { TILE, layoutFor } from '../data/levels.js?v=5382f49';
+import { state } from '../state.js?v=5382f49';
+import { COLORS, heading, text } from '../theme.js?v=5382f49';
+import { TOUCH_ONLY } from '../touch.js?v=5382f49';
+import { buildDpad } from '../dpad.js?v=5382f49';
+import { bonusRoomFor } from '../data/bonusRooms.js?v=5382f49';
+import { startQuiz, finishLevel, leaveLevel } from '../levelApi.js?v=5382f49';
+import { TERRAIN_SETS, texKey, pick, tileHash, solidRole, roleFiles, platformRole, BLOCKS, BLOCK_COLORS, BLOCKS_SKY } from '../data/artsets.js?v=5382f49';
+import { WildZebonky, GuideZebonky, zebonkyArt, ensureAnims, GRASS_SINK, LAND_DEPTH, WATER_DEPTH, layerFor } from '../actors.js?v=5382f49';
+import { makeNav } from '../pathing.js?v=5382f49';
+import { startQuestionRun } from '../data/questions.js?v=5382f49';
+import { audio, musicFor, musicButton, soundButton, fullscreenButton } from '../audio.js?v=5382f49';
+import { Companion } from '../companion.js?v=5382f49';
+import { startShowcase } from '../showcase.js?v=5382f49';
+import { startExplorerTour } from '../explorerTour.js?v=5382f49';
+import { addPortalWarp } from '../portalWarp.js?v=5382f49';
+import { LETTERS, lettersFound, findLetter, allLetters, clock } from '../paws.js?v=5382f49';
 
 // Walking (the user, 2026-10-25): she builds up to speed instead of
 // starting at full speed, and letting go she slides a little before

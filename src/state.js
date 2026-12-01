@@ -2,11 +2,11 @@
 // Storage can be missing or blocked (private windows, previews), so every
 // read and write is guarded and the game still runs without it.
 
-import { LEVELS, PATHS, START_NODE, PLAY_BIOMES, biomeLevels } from './data/world.js?v=bb8c89c';
-import { DEFAULT_DIFFICULTY, difficultyById } from './data/difficulty.js?v=bb8c89c';
-import { DEFAULT_CHARACTER, characterById } from './data/characters.js?v=bb8c89c';
-import { bankFor, questionKey } from './data/questions.js?v=bb8c89c';
-import { BUILD } from './version.js?v=bb8c89c';
+import { LEVELS, PATHS, START_NODE, PLAY_BIOMES, biomeLevels } from './data/world.js?v=5382f49';
+import { DEFAULT_DIFFICULTY, difficultyById } from './data/difficulty.js?v=5382f49';
+import { DEFAULT_CHARACTER, characterById } from './data/characters.js?v=5382f49';
+import { bankFor, questionKey } from './data/questions.js?v=5382f49';
+import { BUILD } from './version.js?v=5382f49';
 
 const KEY = 'zebonky-tms-save-v1';
 // The save before the last one, kept in case the last one is damaged.
@@ -47,6 +47,8 @@ function fresh() {
     // The Z paw prints earned, per level per difficulty:
     // band -> levelId -> { letters, paid } (paws.js).
     rewardsBy: {},
+    // Saves made after Storm Canopy became its own five levels (2026-12-01).
+    canopySplit: true,
   };
 }
 
@@ -86,6 +88,41 @@ export const state = {
     }
     delete d.companions;
     delete d.companion;
+    this.splitCanopy();
+  },
+
+  // Storm Canopy was Rainforest 5; since 2026-12-01 it is five levels of its
+  // own (canopy-1 to 5, after a new Rainforest 5), and Canopy 5 opens the
+  // three areas. A save from before: what was earned on the old
+  // Rainforest 5 moves to Canopy 1 (the same level), all but its treasures.
+  // Someone who had
+  // finished it had the three areas open, so the new Rainforest 5 and
+  // Canopy 1 to 5 count as played (replayable as ever) and nothing they
+  // had open closes.
+  splitCanopy() {
+    const d = this.data;
+    if (d.canopySplit) return;
+    d.canopySplit = true;
+    const OLD = 'cumulus-5';
+    const NEW = 'canopy-1';
+    const move = (o) => {
+      if (o && o[OLD] !== undefined) {
+        o[NEW] = o[OLD];
+        delete o[OLD];
+      }
+    };
+    const wasDone = d.cleared && d.cleared[OLD];
+    // (its treasures are the rainforest's, which Canopy 1 doesn't have: they
+    // stay with Rainforest 5)
+    [d.cleared, d.tamed].forEach(move);
+    Object.values(d.rewardsBy || {}).forEach(move);
+    if (d.at === OLD && wasDone) d.at = NEW;
+    if (wasDone) {
+      [OLD, ...biomeLevels('canopy')].forEach((id) => {
+        if (!d.cleared[id]) d.cleared[id] = { normal: true, secret: false };
+      });
+      d.biomeDone = { ...(d.biomeDone || {}), canopy: true };
+    }
   },
 
   // Set while the level designer is test-playing a drawing.
@@ -112,7 +149,9 @@ export const state = {
   // Nothing is saved; reload to see it again.
   startDemo(b = 'dorsal') {
     this.noSave = true;
-    const before = b === 'cumulus' ? ['dorsal'] : [];
+    // the biomes played before b, in the chain cove, rainforest, canopy
+    const chain = ['dorsal', 'cumulus', 'canopy'];
+    const before = chain.slice(0, Math.max(0, chain.indexOf(b)));
     const cleared = {};
     [...before, b].forEach((bb) => biomeLevels(bb).forEach((id) => { cleared[id] = { normal: true, secret: false }; }));
     const last = `${b}-5`;

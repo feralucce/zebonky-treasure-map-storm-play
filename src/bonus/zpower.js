@@ -28,13 +28,13 @@
 //   silver at 60%, bronze for finishing. Time isn't scored.
 // - Fall through a gap and he's put back on the last ground he stood on.
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=bb8c89c';
-import { texKey } from '../data/artsets.js?v=bb8c89c';
-import { MAP_W, MAP_H } from '../data/world.js?v=bb8c89c';
-import { tierInfo } from '../paws.js?v=bb8c89c';
-import { audio } from '../audio.js?v=bb8c89c';
-import { COLORS, heading, text } from '../theme.js?v=bb8c89c';
-import { TOUCH_ONLY } from '../touch.js?v=bb8c89c';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=5382f49';
+import { texKey } from '../data/artsets.js?v=5382f49';
+import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
+import { tierInfo } from '../paws.js?v=5382f49';
+import { audio } from '../audio.js?v=5382f49';
+import { COLORS, heading, text } from '../theme.js?v=5382f49';
+import { TOUCH_ONLY } from '../touch.js?v=5382f49';
 
 // On a phone Z power is the star button (2026-11-20).
 const POWER_HINT = TOUCH_ONLY ? 'Tap the star for Z power!' : 'Tap X for Z power!';

@@ -125,13 +125,13 @@ export default [
   "id": "E11",
   "q": "Which Cumulus Rainforest level comes last in the game?",
   "answers": [
-   "Storm Canopy",
+   "The Great Tree",
    "Forest Floor",
    "Root Tangle",
    "Misty Falls"
   ],
-  "hint": "It's way up high, where the storms hit.",
-  "fact": "The levels climb from the forest floor up to the canopy."
+  "hint": "You climb it up to the canopy.",
+  "fact": "The levels cross the forest floor, then climb the great tree up to the Storm Canopy."
  },
  {
   "id": "E12",

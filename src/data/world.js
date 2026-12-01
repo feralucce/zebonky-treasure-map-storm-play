@@ -43,6 +43,28 @@ export const BIOMES = {
       { id: 'raindrop', name: 'Raindrop Gem' },
     ],
   },
+  // Storm Canopy, Ricky's home: the treetops over the rainforest, in the
+  // same part of the map (the user, 2026-12-01: "make a 5th level for the
+  // rainforest and then 5 for the storm canopy. they are in the same map
+  // area"; asked, they made it Ricky's own home: its own badge, treasures,
+  // questions and companion). It opens after Rainforest 5.
+  canopy: {
+    name: 'Storm Canopy',
+    zebonky: { id: 'raccatoo', who: 'Ricky', name: 'Raccatoo' },
+    x: 595, y: 473,
+    kind: 'level',
+    hasSecret: false,
+    // shares the rainforest's map layer and zoom box (closeups.json)
+    mapArea: 'cumulus',
+    color: 0x5b6f8f,
+    items: [
+      { id: 'plume', name: 'Storm Plume' },
+      { id: 'lightningseed', name: 'Lightning Seed' },
+      { id: 'rumbledrum', name: 'Rumble Drum' },
+      { id: 'crestcharm', name: 'Crest Charm' },
+      { id: 'thunderberry', name: 'Thunder Berry' },
+    ],
+  },
   seafoam: {
     name: 'Seafoam Shores',
     zebonky: { id: 'axolotter', who: 'Axel', name: 'Axolotter' },         // home of the Axolotters
@@ -148,7 +170,9 @@ export const BIOMES = {
 
 // The five levels of each playable biome: title (from its level file) and
 // where its dot sits on the map, in play order. Bamboo Dunes, the volcano
-// and Uncharted East are off limits for now.
+// and Uncharted East are off limits for now. Storm Canopy comes last here
+// so the save link's level order (savecode.js) keeps the first 25 where
+// they were.
 const CHAINS = {
   dorsal: [
     ['First Steps', 128, 515], ['Tide Pools', 180, 560], ['Cliff Steps', 240, 565],
@@ -168,7 +192,13 @@ const CHAINS = {
   ],
   cumulus: [
     ['Forest Floor', 440, 505], ['Root Tangle', 520, 550], ['Misty Falls', 610, 555],
-    ['The Vine Wall', 700, 545], ['Storm Canopy', 650, 450],
+    ['The Vine Wall', 700, 545], ['The Great Tree', 750, 555],
+  ],
+  // In the treetops over the floor, right to left (the floor ends on the
+  // right, at the great tree).
+  canopy: [
+    ['Storm Canopy', 735, 470], ['Branch Runner', 665, 478], ['Thunder Leaves', 595, 470],
+    ['Raccatoo Roost', 525, 478], ['Thunderhead Crown', 455, 470],
   ],
 };
 
@@ -212,12 +242,14 @@ Object.entries(CHAINS).forEach(([biome, chain]) => {
   }
 });
 PATHS.push(
-  // The cove leads into the rainforest; the rainforest's last level fans
-  // out to the other three biomes, in any order.
+  // The cove leads into the rainforest, the rainforest up into the
+  // canopy, and the canopy's last level fans out to the other three
+  // biomes, in any order.
   { from: 'dorsal-5', to: 'cumulus-1', exit: 'normal', bend: 15 },
-  { from: 'cumulus-5', to: 'squvannahs-1', exit: 'normal', bend: 10 },
-  { from: 'cumulus-5', to: 'magenta-1', exit: 'normal', bend: 130 },
-  { from: 'cumulus-5', to: 'seafoam-1', exit: 'normal', bend: -30 },
+  { from: 'cumulus-5', to: 'canopy-1', exit: 'normal', bend: 10 },
+  { from: 'canopy-5', to: 'squvannahs-1', exit: 'normal', bend: 10 },
+  { from: 'canopy-5', to: 'magenta-1', exit: 'normal', bend: 60 },
+  { from: 'canopy-5', to: 'seafoam-1', exit: 'normal', bend: -40 },
   // The secret door at the top of Mt. Tanzan.
   { from: 'magenta-5', to: 'unchartedW', exit: 'secret', bend: 30 },
 );

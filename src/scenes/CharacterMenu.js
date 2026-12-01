@@ -5,12 +5,12 @@
 // so far, the rest are ready for layered art (hair, hat, outfit, shoes) and
 // say "Soon". The stand-ins carry a note that they are temporary.
 
-import { MAP_W, MAP_H } from '../data/world.js?v=bb8c89c';
-import { state } from '../state.js?v=bb8c89c';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=bb8c89c';
-import { CHARACTERS, LOOK_SLOTS } from '../data/characters.js?v=bb8c89c';
-import { audio } from '../audio.js?v=bb8c89c';
-import { companionGrid } from '../companionPicker.js?v=bb8c89c';
+import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
+import { state } from '../state.js?v=5382f49';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=5382f49';
+import { CHARACTERS, LOOK_SLOTS } from '../data/characters.js?v=5382f49';
+import { audio } from '../audio.js?v=5382f49';
+import { companionGrid } from '../companionPicker.js?v=5382f49';
 
 const CARD_W = 980;
 const CARD_H = 640;
@@ -202,7 +202,7 @@ export class CharacterMenuScene extends Phaser.Scene {
     const x = this.x0 + 330;
     const y = this.y0 + 170;
     const w = CARD_W - 370;
-    this.tabLayer.add(companionGrid(this, x + w / 2, y, { tile: 108 }));
+    this.tabLayer.add(companionGrid(this, x + w / 2, y, { tile: 108, maxWidth: w }));
     const n = state.companions().length;
     this.tabLayer.add(this.add.text(x, y + 150, n
       ? `Tap a companion to have it travel with you. Answer every ${state.difficulty().name} question in an area to unlock its Zebonky on this difficulty.`

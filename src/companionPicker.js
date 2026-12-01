@@ -5,10 +5,10 @@
 // (showCompanionPicker, with the new one revealed) and by the explorer
 // screen's Companion tab (companionGrid).
 
-import { MAP_W, MAP_H, BIOMES } from './data/world.js?v=bb8c89c';
-import { state } from './state.js?v=bb8c89c';
-import { COLORS, heading, text, makeButton } from './theme.js?v=bb8c89c';
-import { audio } from './audio.js?v=bb8c89c';
+import { MAP_W, MAP_H, BIOMES } from './data/world.js?v=5382f49';
+import { state } from './state.js?v=5382f49';
+import { COLORS, heading, text, makeButton } from './theme.js?v=5382f49';
+import { audio } from './audio.js?v=5382f49';
 
 
 // Biomes with a Zebonky, in the order they're met on the map.
@@ -18,12 +18,16 @@ const silhouette = (img) => img.setTint(0x2b1d12).setTintMode(Phaser.TintModes.F
 const colour = (img) => img.clearTint().setTintMode(Phaser.TintModes.MULTIPLY).setAlpha(1);
 
 // The row of tiles, centred on cx at y (top). `reveal`: a biome whose tile
-// starts as a silhouette and turns into its Zebonky. Returns the container.
-export function companionGrid(scene, cx, y, { reveal = null, onPick = null, onReveal = null, tile: TILE = 150 } = {}) {
+// starts as a silhouette and turns into its Zebonky. `maxWidth`: the tiles
+// shrink to fit it (six since Ricky's Storm Canopy, 2026-12-01, which ran
+// past both cards at their old sizes). Returns the container.
+export function companionGrid(scene, cx, y, { reveal = null, onPick = null, onReveal = null, tile = 150, maxWidth = Infinity } = {}) {
+  const n = COMPANION_BIOMES.length;
+  // n tiles and n - 1 gaps of a ninth of a tile
+  const TILE = Math.min(tile, Math.floor(maxWidth / (n + (n - 1) / 9)));
   const GAP = Math.round(TILE / 9);
   const grid = scene.add.container(0, 0);
   const have = state.companions();
-  const n = COMPANION_BIOMES.length;
   const x0 = cx - (n * TILE + (n - 1) * GAP) / 2;
   const tiles = COMPANION_BIOMES.map((b, i) => {
     const z = BIOMES[b].zebonky;
@@ -110,7 +114,7 @@ export function showCompanionPicker(scene, b, onClose) {
   layer.add(title);
   layer.add(scene.add.text(MAP_W / 2, y0 + 94,
     'Your companions. Tap one to have it travel with you.', text(19)).setOrigin(0.5));
-  layer.add(companionGrid(scene, MAP_W / 2, y0 + 140, { reveal: b, onReveal: () => title.setText(`${who} joins you!`) }));
+  layer.add(companionGrid(scene, MAP_W / 2, y0 + 140, { reveal: b, maxWidth: W - 60, onReveal: () => title.setText(`${who} joins you!`) }));
   layer.add(makeButton(scene, MAP_W / 2, y0 + H - 50, 'Hooray!', () => {
     layer.destroy();
     if (onClose) onClose();

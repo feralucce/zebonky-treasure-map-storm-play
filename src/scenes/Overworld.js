@@ -7,16 +7,16 @@
 // was answered (or a note says that's what earns it). A biome finished
 // before has an extra dot that leads back out to the whole map.
 
-import { LEVELS, PATHS, MAP_W, MAP_H, BIOMES, PLAY_BIOMES, biomeLevels } from '../data/world.js?v=bb8c89c';
-import { state, pathKey } from '../state.js?v=bb8c89c';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=bb8c89c';
-import { audio, fullscreenButton, musicButton } from '../audio.js?v=bb8c89c';
-import { BUILD } from '../version.js?v=bb8c89c';
-import { starsFor, rewardTotals } from '../rewards.js?v=bb8c89c';
-import { totalPaws } from '../paws.js?v=bb8c89c';
-import { showCompanionCard } from '../companionCard.js?v=bb8c89c';
-import { showDifficultyMenu } from '../difficultyMenu.js?v=bb8c89c';
-import { paintIn } from '../mapReveal.js?v=bb8c89c';
+import { LEVELS, PATHS, MAP_W, MAP_H, BIOMES, PLAY_BIOMES, biomeLevels } from '../data/world.js?v=5382f49';
+import { state, pathKey } from '../state.js?v=5382f49';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=5382f49';
+import { audio, fullscreenButton, musicButton } from '../audio.js?v=5382f49';
+import { BUILD } from '../version.js?v=5382f49';
+import { starsFor, rewardTotals } from '../rewards.js?v=5382f49';
+import { totalPaws } from '../paws.js?v=5382f49';
+import { showCompanionCard } from '../companionCard.js?v=5382f49';
+import { showDifficultyMenu } from '../difficultyMenu.js?v=5382f49';
+import { paintIn } from '../mapReveal.js?v=5382f49';
 
 const WALK_SPEED = 280;     // map px per second
 const DOT_SPACING = 18;     // px between paw prints on a path
@@ -27,7 +27,11 @@ const ZOOM_MS = 900;        // the zoom into and out of a biome
 const MAP_NAMES = {
   magenta: [275, 305],
   squvannahs: [528, 399],
-  cumulus: [618, 497],
+  // The canopy shares the rainforest's area (2026-12-01): its badge sits in
+  // the treetops where the rainforest's name was, so the rainforest's name
+  // goes under its own badge and the canopy's over the treetops.
+  cumulus: [604, 588],
+  canopy: [595, 430],
   bamboo: [946, 301],
   seafoam: [966, 513],
   dorsal: [225, 609],
@@ -291,7 +295,7 @@ export class OverworldScene extends Phaser.Scene {
   // with its badge and name, the map zooms into it, holds, zooms back out,
   // and the next is revealed. Ends on the whole map with all five.
   runTour(i) {
-    const order = ['dorsal', 'cumulus', 'magenta', 'squvannahs', 'seafoam'];
+    const order = ['dorsal', 'cumulus', 'canopy', 'magenta', 'squvannahs', 'seafoam'];
     if (i >= order.length) {
       this.walking = false;
       return;

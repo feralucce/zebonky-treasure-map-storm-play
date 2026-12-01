@@ -22,23 +22,23 @@
 // room on its own, no level behind it. Falling off starts the room over,
 // coins and all, and so does going through the door.
 
-import { MAP_W, MAP_H } from '../data/world.js?v=bb8c89c';
-import { texKey } from '../data/artsets.js?v=bb8c89c';
-import { bonusRoomFor } from '../data/bonusRooms.js?v=bb8c89c';
-import { introFor } from '../data/phoneIntros.js?v=bb8c89c';
-import { zebonkyArt, ensureAnims, faceArt, play, FEET_ROW, GRASS_SINK } from '../actors.js?v=bb8c89c';
-import { addPortalWarp } from '../portalWarp.js?v=bb8c89c';
-import { tokenIcon, timeTier, tierInfo, earn, held, clock, pawCard } from '../paws.js?v=bb8c89c';
-import { audio } from '../audio.js?v=bb8c89c';
-import { COLORS, heading, text } from '../theme.js?v=bb8c89c';
-import { TOUCH_ONLY } from '../touch.js?v=bb8c89c';
-import { buildDpad } from '../dpad.js?v=bb8c89c';
-import * as zpower from '../bonus/zpower.js?v=bb8c89c';
-import * as foam from '../bonus/foam.js?v=bb8c89c';
-import * as circuits from '../bonus/circuits.js?v=bb8c89c';
-import * as chase from '../bonus/chase.js?v=bb8c89c';
-import * as rings from '../bonus/rings.js?v=bb8c89c';
-import * as terraces from '../bonus/terraces.js?v=bb8c89c';
+import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
+import { texKey } from '../data/artsets.js?v=5382f49';
+import { bonusRoomFor } from '../data/bonusRooms.js?v=5382f49';
+import { introFor } from '../data/phoneIntros.js?v=5382f49';
+import { zebonkyArt, ensureAnims, faceArt, play, FEET_ROW, GRASS_SINK } from '../actors.js?v=5382f49';
+import { addPortalWarp } from '../portalWarp.js?v=5382f49';
+import { tokenIcon, timeTier, tierInfo, earn, held, clock, pawCard } from '../paws.js?v=5382f49';
+import { audio } from '../audio.js?v=5382f49';
+import { COLORS, heading, text } from '../theme.js?v=5382f49';
+import { TOUCH_ONLY } from '../touch.js?v=5382f49';
+import { buildDpad } from '../dpad.js?v=5382f49';
+import * as zpower from '../bonus/zpower.js?v=5382f49';
+import * as foam from '../bonus/foam.js?v=5382f49';
+import * as circuits from '../bonus/circuits.js?v=5382f49';
+import * as chase from '../bonus/chase.js?v=5382f49';
+import * as rings from '../bonus/rings.js?v=5382f49';
+import * as terraces from '../bonus/terraces.js?v=5382f49';
 
 const Matter = () => Phaser.Physics.Matter.Matter;
 

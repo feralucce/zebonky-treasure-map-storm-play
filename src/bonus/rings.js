@@ -21,14 +21,14 @@
 //   open, and reaching the pad at the heart's foot ends the run. The medal
 //   is for time (provisional numbers).
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=bb8c89c';
-import { MAP_W, MAP_H } from '../data/world.js?v=bb8c89c';
-import { texKey } from '../data/artsets.js?v=bb8c89c';
-import { tierInfo, clock } from '../paws.js?v=bb8c89c';
-import { zebonkyArt, ensureAnims, play, faceArt, FEET_ROW } from '../actors.js?v=bb8c89c';
-import { audio } from '../audio.js?v=bb8c89c';
-import { COLORS, heading, text } from '../theme.js?v=bb8c89c';
-import { TOUCH_ONLY } from '../touch.js?v=bb8c89c';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=5382f49';
+import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
+import { texKey } from '../data/artsets.js?v=5382f49';
+import { tierInfo, clock } from '../paws.js?v=5382f49';
+import { zebonkyArt, ensureAnims, play, faceArt, FEET_ROW } from '../actors.js?v=5382f49';
+import { audio } from '../audio.js?v=5382f49';
+import { COLORS, heading, text } from '../theme.js?v=5382f49';
+import { TOUCH_ONLY } from '../touch.js?v=5382f49';
 
 export const owns = true;
 
