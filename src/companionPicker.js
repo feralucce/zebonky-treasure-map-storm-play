@@ -5,10 +5,10 @@
 // (showCompanionPicker, with the new one revealed) and by the explorer
 // screen's Companion tab (companionGrid).
 
-import { MAP_W, MAP_H, BIOMES } from './data/world.js?v=5382f49';
-import { state } from './state.js?v=5382f49';
-import { COLORS, heading, text, makeButton } from './theme.js?v=5382f49';
-import { audio } from './audio.js?v=5382f49';
+import { MAP_W, MAP_H, BIOMES } from './data/world.js?v=198ea89';
+import { state } from './state.js?v=198ea89';
+import { COLORS, heading, text, makeButton } from './theme.js?v=198ea89';
+import { audio } from './audio.js?v=198ea89';
 
 
 // Biomes with a Zebonky, in the order they're met on the map.

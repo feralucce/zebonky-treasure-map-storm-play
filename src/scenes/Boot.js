@@ -1,14 +1,14 @@
-import { ARTSETS, texKey } from '../data/artsets.js?v=5382f49';
-import { BONUS_ROOMS } from '../data/bonusRooms.js?v=5382f49';
-import { testParams, DRAWN } from '../data/levels.js?v=5382f49';
-import { playableLevelId, BIOMES, MAP_W, MAP_H } from '../data/world.js?v=5382f49';
-import { CHARACTERS } from '../data/characters.js?v=5382f49';
-import { state } from '../state.js?v=5382f49';
-import { COLORS, heading, text } from '../theme.js?v=5382f49';
-import { showcaseData, showcaseArtset } from '../showcase.js?v=5382f49';
-import { explorerTourData, tourArtset, loadTourStrips } from '../explorerTour.js?v=5382f49';
-import { BUILD } from '../version.js?v=5382f49';
-import { METERS } from '../zmeter.js?v=5382f49';
+import { ARTSETS, texKey } from '../data/artsets.js?v=198ea89';
+import { BONUS_ROOMS } from '../data/bonusRooms.js?v=198ea89';
+import { testParams, DRAWN } from '../data/levels.js?v=198ea89';
+import { playableLevelId, BIOMES, MAP_W, MAP_H } from '../data/world.js?v=198ea89';
+import { CHARACTERS } from '../data/characters.js?v=198ea89';
+import { state } from '../state.js?v=198ea89';
+import { COLORS, heading, text } from '../theme.js?v=198ea89';
+import { showcaseData, showcaseArtset } from '../showcase.js?v=198ea89';
+import { explorerTourData, tourArtset, loadTourStrips } from '../explorerTour.js?v=198ea89';
+import { BUILD } from '../version.js?v=198ea89';
+import { METERS } from '../zmeter.js?v=198ea89';
 
 export class BootScene extends Phaser.Scene {
   constructor() {

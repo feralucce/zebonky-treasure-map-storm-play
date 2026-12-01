@@ -9,8 +9,8 @@
 // star), never from replaying, so they can't be farmed and a save code can
 // rebuild them exactly.
 
-import { LEVELS } from './data/world.js?v=5382f49';
-import { state } from './state.js?v=5382f49';
+import { LEVELS } from './data/world.js?v=198ea89';
+import { state } from './state.js?v=198ea89';
 
 export const POINTS = { clear: 100, treasure: 20, bonus: 150, tamed: 100 };
 

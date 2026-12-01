@@ -22,23 +22,23 @@
 // room on its own, no level behind it. Falling off starts the room over,
 // coins and all, and so does going through the door.
 
-import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
-import { texKey } from '../data/artsets.js?v=5382f49';
-import { bonusRoomFor } from '../data/bonusRooms.js?v=5382f49';
-import { introFor } from '../data/phoneIntros.js?v=5382f49';
-import { zebonkyArt, ensureAnims, faceArt, play, FEET_ROW, GRASS_SINK } from '../actors.js?v=5382f49';
-import { addPortalWarp } from '../portalWarp.js?v=5382f49';
-import { tokenIcon, timeTier, tierInfo, earn, held, clock, pawCard } from '../paws.js?v=5382f49';
-import { audio } from '../audio.js?v=5382f49';
-import { COLORS, heading, text } from '../theme.js?v=5382f49';
-import { TOUCH_ONLY } from '../touch.js?v=5382f49';
-import { buildDpad } from '../dpad.js?v=5382f49';
-import * as zpower from '../bonus/zpower.js?v=5382f49';
-import * as foam from '../bonus/foam.js?v=5382f49';
-import * as circuits from '../bonus/circuits.js?v=5382f49';
-import * as chase from '../bonus/chase.js?v=5382f49';
-import * as rings from '../bonus/rings.js?v=5382f49';
-import * as terraces from '../bonus/terraces.js?v=5382f49';
+import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
+import { texKey } from '../data/artsets.js?v=198ea89';
+import { bonusRoomFor, roomKeyFor } from '../data/bonusRooms.js?v=198ea89';
+import { introFor } from '../data/phoneIntros.js?v=198ea89';
+import { zebonkyArt, ensureAnims, faceArt, play, FEET_ROW, GRASS_SINK } from '../actors.js?v=198ea89';
+import { addPortalWarp } from '../portalWarp.js?v=198ea89';
+import { tokenIcon, timeTier, tierInfo, earn, held, clock, pawCard } from '../paws.js?v=198ea89';
+import { audio } from '../audio.js?v=198ea89';
+import { COLORS, heading, text } from '../theme.js?v=198ea89';
+import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { buildDpad } from '../dpad.js?v=198ea89';
+import * as zpower from '../bonus/zpower.js?v=198ea89';
+import * as foam from '../bonus/foam.js?v=198ea89';
+import * as circuits from '../bonus/circuits.js?v=198ea89';
+import * as chase from '../bonus/chase.js?v=198ea89';
+import * as rings from '../bonus/rings.js?v=198ea89';
+import * as terraces from '../bonus/terraces.js?v=198ea89';
 
 const Matter = () => Phaser.Physics.Matter.Matter;
 
@@ -236,6 +236,9 @@ export class BonusRoomScene extends Phaser.Scene {
 
   init(data) {
     this.levelId = data.levelId;
+    // The room's own key (bonusRooms.js DOOR_ROOMS): its art, rocks and
+    // intro go by the room; its rewards by the level whose door it is.
+    this.roomKey = roomKeyFor(this.levelId);
     this.parentKey = data.parentKey;
     this.test = !!data.test;
     this.inspect = !!data.inspect;
@@ -501,7 +504,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     const y0 = Math.floor((Math.min(...ys) - pad) / ART_PX) * ART_PX;
     const w = Math.ceil(Math.max(...xs) + pad - x0);
     const h = Math.ceil(Math.max(...ys) + pad - y0);
-    const key = `bonus-island-${this.levelId}-${i}`;
+    const key = `bonus-island-${this.roomKey}-${i}`;
     if (this.textures.exists(key)) this.textures.remove(key);
     const tex = this.textures.createCanvas(key, w, h);
     const ctx = tex.getContext();
@@ -742,7 +745,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     // A room with painted islands shows those instead (the same size and
     // place as this canvas, so the ground under him is unchanged).
     const p = this.room.painted;
-    const painted = (p === true || (Array.isArray(p) && p.includes(i))) && !this.bare && texKey(this.room.artset, `bonus/${this.levelId}-island-${i}.png`);
+    const painted = (p === true || (Array.isArray(p) && p.includes(i))) && !this.bare && texKey(this.room.artset, `bonus/${this.roomKey}-island-${i}.png`);
     // (Only while it still fits, as a check: an island reshaped since its
     // painting comes off the room's `painted` list until it is repainted.)
     const fits = painted && this.textures.exists(painted)
@@ -976,7 +979,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
   // A wall of rock (Roll Run's cliffs): x, y, w, h, drawn from the set's
   // rock like the islands.
   buildWall(w, i, set) {
-    const key = `bonus-wall-${this.levelId}-${i}`;
+    const key = `bonus-wall-${this.roomKey}-${i}`;
     if (this.textures.exists(key)) this.textures.remove(key);
     const tex = this.textures.createCanvas(key, w.w, w.h);
     const ctx = tex.getContext();
@@ -1049,7 +1052,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     const r = rd.r || 70;
     const isl = rd.on !== undefined ? this.islands[rd.on] : this.islandAt(rd.x);
     const y = (isl ? surfaceY(isl.curve, rd.x) : 900) - r + 6;
-    const key = `bonus-rock-${this.levelId}-${i}`;
+    const key = `bonus-rock-${this.roomKey}-${i}`;
     if (this.textures.exists(key)) this.textures.remove(key);
     const D = r * 2 + 12;
     const tex = this.textures.createCanvas(key, D, D);
@@ -1231,7 +1234,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
         })).setScrollFactor(0).setDepth(21);
       }
       if (this.retry || this.inspect) return;
-      const say0 = this.add.text(MAP_W / 2, MAP_H / 2 - 120, introFor(this.levelId, this.room), heading(40, COLORS.yellowCss, {
+      const say0 = this.add.text(MAP_W / 2, MAP_H / 2 - 120, introFor(this.roomKey, this.room), heading(40, COLORS.yellowCss, {
         stroke: COLORS.inkCss, strokeThickness: 10, align: 'center',
       })).setOrigin(0.5).setScrollFactor(0).setDepth(21);
       this.tweens.add({ targets: say0, alpha: 0, delay: 2600, duration: 500, onComplete: () => say0.destroy() });
@@ -1263,7 +1266,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     if (this.room.runner && !this.inspect) { this.countdown(); return; }
     if (this.retry) return;
     // What to do, for a moment.
-    const say = this.add.text(MAP_W / 2, MAP_H / 2 - 120, introFor(this.levelId, this.room) || 'Roll Shaan to the door!\nMind the gaps.', heading(40, COLORS.yellowCss, {
+    const say = this.add.text(MAP_W / 2, MAP_H / 2 - 120, introFor(this.roomKey, this.room) || 'Roll Shaan to the door!\nMind the gaps.', heading(40, COLORS.yellowCss, {
       stroke: COLORS.inkCss, strokeThickness: 10, align: 'center',
     })).setOrigin(0.5).setScrollFactor(0).setDepth(21);
     this.tweens.add({ targets: say, alpha: 0, delay: 2600, duration: 500, onComplete: () => say.destroy() });
@@ -1277,7 +1280,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     const big = (msg, color = COLORS.yellowCss) => this.add.text(MAP_W / 2, MAP_H / 2 - 90, msg, heading(96, color, {
       stroke: COLORS.inkCss, strokeThickness: 14,
     })).setOrigin(0.5).setScrollFactor(0).setDepth(22);
-    const how = this.add.text(MAP_W / 2, MAP_H / 2 + 30, introFor(this.levelId, this.room), heading(30, '#ffffff', {
+    const how = this.add.text(MAP_W / 2, MAP_H / 2 + 30, introFor(this.roomKey, this.room), heading(30, '#ffffff', {
       stroke: COLORS.inkCss, strokeThickness: 8, align: 'center',
     })).setOrigin(0.5).setScrollFactor(0).setDepth(22);
     this.intro = how;

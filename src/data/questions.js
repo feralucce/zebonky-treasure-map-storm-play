@@ -15,26 +15,26 @@
 
 // This is the Explorer bank. Junior Explorer and Pioneer have their own
 // (questions_junior.js, questions_pioneer.js), copies of this one for now.
-import { JUNIOR_QUESTIONS } from './questions_junior.js?v=5382f49';
-import { PIONEER_QUESTIONS } from './questions_pioneer.js?v=5382f49';
-import dorsalJunior from './questions/dorsal_junior.js?v=5382f49';
-import dorsalExplorer from './questions/dorsal_explorer.js?v=5382f49';
-import dorsalPioneer from './questions/dorsal_pioneer.js?v=5382f49';
-import cumulusJunior from './questions/cumulus_junior.js?v=5382f49';
-import cumulusExplorer from './questions/cumulus_explorer.js?v=5382f49';
-import cumulusPioneer from './questions/cumulus_pioneer.js?v=5382f49';
-import canopyJunior from './questions/canopy_junior.js?v=5382f49';
-import canopyExplorer from './questions/canopy_explorer.js?v=5382f49';
-import canopyPioneer from './questions/canopy_pioneer.js?v=5382f49';
-import squvannahsJunior from './questions/squvannahs_junior.js?v=5382f49';
-import squvannahsExplorer from './questions/squvannahs_explorer.js?v=5382f49';
-import squvannahsPioneer from './questions/squvannahs_pioneer.js?v=5382f49';
-import seafoamJunior from './questions/seafoam_junior.js?v=5382f49';
-import seafoamExplorer from './questions/seafoam_explorer.js?v=5382f49';
-import seafoamPioneer from './questions/seafoam_pioneer.js?v=5382f49';
-import magentaJunior from './questions/magenta_junior.js?v=5382f49';
-import magentaExplorer from './questions/magenta_explorer.js?v=5382f49';
-import magentaPioneer from './questions/magenta_pioneer.js?v=5382f49';
+import { JUNIOR_QUESTIONS } from './questions_junior.js?v=198ea89';
+import { PIONEER_QUESTIONS } from './questions_pioneer.js?v=198ea89';
+import dorsalJunior from './questions/dorsal_junior.js?v=198ea89';
+import dorsalExplorer from './questions/dorsal_explorer.js?v=198ea89';
+import dorsalPioneer from './questions/dorsal_pioneer.js?v=198ea89';
+import cumulusJunior from './questions/cumulus_junior.js?v=198ea89';
+import cumulusExplorer from './questions/cumulus_explorer.js?v=198ea89';
+import cumulusPioneer from './questions/cumulus_pioneer.js?v=198ea89';
+import canopyJunior from './questions/canopy_junior.js?v=198ea89';
+import canopyExplorer from './questions/canopy_explorer.js?v=198ea89';
+import canopyPioneer from './questions/canopy_pioneer.js?v=198ea89';
+import squvannahsJunior from './questions/squvannahs_junior.js?v=198ea89';
+import squvannahsExplorer from './questions/squvannahs_explorer.js?v=198ea89';
+import squvannahsPioneer from './questions/squvannahs_pioneer.js?v=198ea89';
+import seafoamJunior from './questions/seafoam_junior.js?v=198ea89';
+import seafoamExplorer from './questions/seafoam_explorer.js?v=198ea89';
+import seafoamPioneer from './questions/seafoam_pioneer.js?v=198ea89';
+import magentaJunior from './questions/magenta_junior.js?v=198ea89';
+import magentaExplorer from './questions/magenta_explorer.js?v=198ea89';
+import magentaPioneer from './questions/magenta_pioneer.js?v=198ea89';
 
 export const QUESTIONS = {
   dorsal: [

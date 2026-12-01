@@ -6,7 +6,7 @@
 //
 // Testing: `&band=junior` (or explorer, pioneer) on a ?bonustest= link
 // plays that band without changing the saved setting.
-import { state } from '../state.js?v=5382f49';
+import { state } from '../state.js?v=198ea89';
 
 const BANDS = ['junior', 'explorer', 'pioneer'];
 

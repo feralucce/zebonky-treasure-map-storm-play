@@ -23,14 +23,14 @@
 //   the medal is for how fast. A cap (90 s) ends it anyway.
 // All the numbers are provisional (the user: tweak once played).
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=5382f49';
-import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
-import { texKey } from '../data/artsets.js?v=5382f49';
-import { tierInfo, clock } from '../paws.js?v=5382f49';
-import { audio } from '../audio.js?v=5382f49';
-import { COLORS, heading, text } from '../theme.js?v=5382f49';
-import { bandId } from './band.js?v=5382f49';
-import { TOUCH_ONLY } from '../touch.js?v=5382f49';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
+import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
+import { texKey } from '../data/artsets.js?v=198ea89';
+import { tierInfo, clock } from '../paws.js?v=198ea89';
+import { audio } from '../audio.js?v=198ea89';
+import { COLORS, heading, text } from '../theme.js?v=198ea89';
+import { bandId } from './band.js?v=198ea89';
+import { TOUCH_ONLY } from '../touch.js?v=198ea89';
 
 const SEG = 200;              // a segment's length (world units)
 const ROAD = 700;             // the trail's half-width (world units)

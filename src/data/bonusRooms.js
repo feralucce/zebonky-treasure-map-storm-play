@@ -39,14 +39,14 @@
 // Cove first (the user, 2026-11-02): hills and curves, geysers, upward
 // waterfalls.
 
-import { SURF_AND_SLOPE } from './rooms/surfAndSlope.js?v=5382f49';
-import { SURF_AND_SLOPE_DOORS } from './rooms/surfAndSlopeDoors.js?v=5382f49';
-import { BREAK_THE_BUBBLE } from './rooms/breakTheBubble.js?v=5382f49';
-import { CUMULUS_CIRCUITS } from './rooms/cumulusCircuits.js?v=5382f49';
-import { BANANALOPE_CHASE } from './rooms/bananalopeChase.js?v=5382f49';
-import { CRYSTAL_HEART } from './rooms/crystalHeart.js?v=5382f49';
-import { CRYSTAL_HEART_2, CRYSTAL_HEART_3, CRYSTAL_HEART_4, CRYSTAL_HEART_5 } from './rooms/crystalHeartDoors.js?v=5382f49';
-import { TERRACE_GARDEN, TERRACE_GARDEN_2, TERRACE_GARDEN_3, TERRACE_GARDEN_4, TERRACE_GARDEN_5 } from './rooms/terraceGarden.js?v=5382f49';
+import { SURF_AND_SLOPE } from './rooms/surfAndSlope.js?v=198ea89';
+import { SURF_AND_SLOPE_DOORS } from './rooms/surfAndSlopeDoors.js?v=198ea89';
+import { BREAK_THE_BUBBLE } from './rooms/breakTheBubble.js?v=198ea89';
+import { CUMULUS_CIRCUITS } from './rooms/cumulusCircuits.js?v=198ea89';
+import { BANANALOPE_CHASE } from './rooms/bananalopeChase.js?v=198ea89';
+import { CRYSTAL_HEART } from './rooms/crystalHeart.js?v=198ea89';
+import { CRYSTAL_HEART_2, CRYSTAL_HEART_3, CRYSTAL_HEART_4, CRYSTAL_HEART_5 } from './rooms/crystalHeartDoors.js?v=198ea89';
+import { TERRACE_GARDEN, TERRACE_GARDEN_2, TERRACE_GARDEN_3, TERRACE_GARDEN_4, TERRACE_GARDEN_5 } from './rooms/terraceGarden.js?v=198ea89';
 
 export const BONUS_ROOMS = {
   'dorsal-1': {
@@ -536,7 +536,7 @@ export const BONUS_ROOMS = {
 };
 
 // Shaan's new rooms, Sonic + Ecco (the user, 2026-11-17: new rooms, designed
-// fresh). Not in a level's slot yet: try them with ?bonustest=<key>.
+// fresh). In the cove's level doors since 2026-12-01 (DOOR_ROOMS below).
 // Surf and Slope: a Z meter room (`zmeter`, bonus/zpower.js), its layout made
 // by tools/make_surf_slope.py.
 BONUS_ROOMS['dorsal-surf'] = SURF_AND_SLOPE;
@@ -549,7 +549,7 @@ BONUS_ROOMS['dorsal-surf-4'] = SURF_AND_SLOPE_DOORS[2];
 BONUS_ROOMS['dorsal-surf-5'] = SURF_AND_SLOPE_DOORS[3];
 // Axel's Break the Bubble: a foam room (`foam`, bonus/foam.js), made by
 // tools/make_break_bubble.py: one field per bonus level (the user,
-// 2026-11-17). Not in a Seafoam level's slot yet.
+// 2026-11-17). In Seafoam's level doors since 2026-12-01.
 BONUS_ROOMS['seafoam-bubble'] = BREAK_THE_BUBBLE[0];
 // Doors 2 to 5 of the set (the user, 2026-11-20: one for each bonus door,
 // the same mechanic and style, bigger and harder each time): the band, the
@@ -559,52 +559,72 @@ BONUS_ROOMS['seafoam-bubble-3'] = BREAK_THE_BUBBLE[2];
 BONUS_ROOMS['seafoam-bubble-4'] = BREAK_THE_BUBBLE[3];
 BONUS_ROOMS['seafoam-bubble-5'] = BREAK_THE_BUBBLE[4];
 // Ricky's Cumulus Circuits (Chris's idea): a circuits room (`circuits`,
-// bonus/circuits.js), made by tools/make_cumulus_circuits.py. Not in a
-// level's slot yet.
+// bonus/circuits.js), made by tools/make_cumulus_circuits.py. In Storm
+// Canopy's doors since 2026-12-01.
 BONUS_ROOMS['cumulus-circuits'] = CUMULUS_CIRCUITS;
 // Its doors 2 to 5 (the user, 2026-11-20): the same game, each bigger and
 // harder, made by the same tool into rooms/cumulusCircuitsDoors.js. The
 // import sits here, beside them (imports are read first wherever they are).
 import {
   CUMULUS_CIRCUITS_2, CUMULUS_CIRCUITS_3, CUMULUS_CIRCUITS_4, CUMULUS_CIRCUITS_5,
-} from './rooms/cumulusCircuitsDoors.js?v=5382f49';
+} from './rooms/cumulusCircuitsDoors.js?v=198ea89';
 BONUS_ROOMS['cumulus-circuits-2'] = CUMULUS_CIRCUITS_2;
 BONUS_ROOMS['cumulus-circuits-3'] = CUMULUS_CIRCUITS_3;
 BONUS_ROOMS['cumulus-circuits-4'] = CUMULUS_CIRCUITS_4;
 BONUS_ROOMS['cumulus-circuits-5'] = CUMULUS_CIRCUITS_5;
 // Charlie's Chase the Bananalope (Chris's idea): a chase room (`chase`,
-// bonus/chase.js), made by tools/make_bananalope_chase.py. Not in a level's
-// slot yet.
+// bonus/chase.js), made by tools/make_bananalope_chase.py. In the
+// rainforest's doors since 2026-12-01.
 BONUS_ROOMS['bananalope-chase'] = BANANALOPE_CHASE;
 // Charlie's doors 2 to 5 (the user, 2026-11-20: one for each bonus door, the
 // same chase, longer and busier each door), made by the same script into the
-// same file. Imported here so this block is all Charlie's. Not in a level's
-// slot yet either.
-import { BANANALOPE_CHASE_2, BANANALOPE_CHASE_3, BANANALOPE_CHASE_4, BANANALOPE_CHASE_5 } from './rooms/bananalopeChase.js?v=5382f49';
+// same file. Imported here so this block is all Charlie's.
+import { BANANALOPE_CHASE_2, BANANALOPE_CHASE_3, BANANALOPE_CHASE_4, BANANALOPE_CHASE_5 } from './rooms/bananalopeChase.js?v=198ea89';
 BONUS_ROOMS['bananalope-chase-2'] = BANANALOPE_CHASE_2;
 BONUS_ROOMS['bananalope-chase-3'] = BANANALOPE_CHASE_3;
 BONUS_ROOMS['bananalope-chase-4'] = BANANALOPE_CHASE_4;
 BONUS_ROOMS['bananalope-chase-5'] = BANANALOPE_CHASE_5;
 // Unity's Crystal Heart (Chris's idea): a ring-maze room (`ringMaze`, bonus/rings.js),
-// made by tools/make_crystal_heart.py. Not in a level's slot yet.
+// made by tools/make_crystal_heart.py. In the mountains' doors since 2026-12-01.
 BONUS_ROOMS['crystal-heart'] = CRYSTAL_HEART;
 // Crystal Heart 2 to 5, for Unity's other bonus doors (the user, 2026-11-20):
 // the same room, each bigger and twistier (more rings, spokes, crystals,
-// Zebonkies and sparkles to gather). Same generator. Not in a level's slot yet.
+// Zebonkies and sparkles to gather). Same generator.
 BONUS_ROOMS['crystal-heart-2'] = CRYSTAL_HEART_2;
 BONUS_ROOMS['crystal-heart-3'] = CRYSTAL_HEART_3;
 BONUS_ROOMS['crystal-heart-4'] = CRYSTAL_HEART_4;
 BONUS_ROOMS['crystal-heart-5'] = CRYSTAL_HEART_5;
 // Sofia's Terrace Garden (Chris's idea): a terraces room (`terraces`,
-// bonus/terraces.js), made by tools/make_terrace_garden.py. Not in a level's
-// slot yet.
+// bonus/terraces.js), made by tools/make_terrace_garden.py.
 BONUS_ROOMS['terrace-garden'] = TERRACE_GARDEN;
 // Its doors 2 to 5 (the user, 2026-11-20): the same terraces room, a bigger
 // hill, more clump shapes and a faster fall each door, from the same
-// generator. Not in a level's slot yet.
+// generator. In the Squvannahs' doors since 2026-12-01.
 BONUS_ROOMS['terrace-garden-2'] = TERRACE_GARDEN_2;
 BONUS_ROOMS['terrace-garden-3'] = TERRACE_GARDEN_3;
 BONUS_ROOMS['terrace-garden-4'] = TERRACE_GARDEN_4;
 BONUS_ROOMS['terrace-garden-5'] = TERRACE_GARDEN_5;
 
-export const bonusRoomFor = (levelId) => BONUS_ROOMS[levelId] || null;
+// The level doors (the user, 2026-12-01: "wire the bonus rooms into the
+// level doors"): each area's five bonus level doors open its Zebonky's
+// five rooms, level n's door room n. Charlie's are the rainforest's,
+// Ricky's Storm Canopy's. The older rooms kept under level ids (Cannonball
+// Cove and the rest, dorsal-1 to 5 and cumulus-1 above) no longer open from
+// a door.
+const DOOR_SETS = {
+  dorsal: 'dorsal-surf',          // Shaan: Surf and Slope
+  cumulus: 'bananalope-chase',    // Charlie: Chase the Bananalope
+  canopy: 'cumulus-circuits',     // Ricky: Cumulus Circuits
+  seafoam: 'seafoam-bubble',      // Axel: Break the Bubble
+  magenta: 'crystal-heart',       // Unity: Crystal Heart
+  squvannahs: 'terrace-garden',   // Sofia: Terrace Garden
+};
+export const DOOR_ROOMS = {};
+Object.entries(DOOR_SETS).forEach(([biome, room]) => {
+  for (let n = 1; n <= 5; n++) DOOR_ROOMS[`${biome}-${n}`] = n === 1 ? room : `${room}-${n}`;
+});
+
+// A level id's room key (its door's room), or the key itself (a room
+// opened by its own key, ?bonustest=dorsal-surf-3).
+export const roomKeyFor = (id) => DOOR_ROOMS[id] || id;
+export const bonusRoomFor = (id) => BONUS_ROOMS[roomKeyFor(id)] || null;

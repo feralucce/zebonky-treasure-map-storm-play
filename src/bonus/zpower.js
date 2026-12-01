@@ -28,13 +28,13 @@
 //   silver at 60%, bronze for finishing. Time isn't scored.
 // - Fall through a gap and he's put back on the last ground he stood on.
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=5382f49';
-import { texKey } from '../data/artsets.js?v=5382f49';
-import { MAP_W, MAP_H } from '../data/world.js?v=5382f49';
-import { tierInfo } from '../paws.js?v=5382f49';
-import { audio } from '../audio.js?v=5382f49';
-import { COLORS, heading, text } from '../theme.js?v=5382f49';
-import { TOUCH_ONLY } from '../touch.js?v=5382f49';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
+import { texKey } from '../data/artsets.js?v=198ea89';
+import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
+import { tierInfo } from '../paws.js?v=198ea89';
+import { audio } from '../audio.js?v=198ea89';
+import { COLORS, heading, text } from '../theme.js?v=198ea89';
+import { TOUCH_ONLY } from '../touch.js?v=198ea89';
 
 // On a phone Z power is the star button (2026-11-20).
 const POWER_HINT = TOUCH_ONLY ? 'Tap the star for Z power!' : 'Tap X for Z power!';
@@ -140,7 +140,7 @@ function berry(scene, x, y, i, extra = false) {
 function blocker(scene, set, bd, i, groundY) {
   const kind = KINDS[bd.kind] || KINDS.cracked;
   const { w, h } = kind;
-  const key = `zp-block-${scene.levelId}-${i}`;
+  const key = `zp-block-${scene.roomKey}-${i}`;
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const tex = scene.textures.createCanvas(key, w + 12, h + 12);
   const ctx = tex.getContext();
