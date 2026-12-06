@@ -8,13 +8,13 @@
 // tools/make_*.py: a room missing here just shows its own intro. If a room's
 // intro changes, change its line here too. Rooms whose intro names no keys
 // (Surf and Slope; most of the older rooms) aren't listed.
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
 
 // The button lines each Zebonky's rooms share (Break the Bubble's goes
 // first, the others under each door's own first line).
 const SURF = 'Jump the boulders, or tap the star for Z power!';
 const BUBBLE = 'Aim with the arrows, throw with the jump button.';
-const CHASE = 'Steer with the arrows, hold the green button to run,\njump the logs, hold the star to Hyper Dash.';
+const CHASE = 'Steer with the arrows, jump the logs,\nhold the star to Hyper Dash.';
 const HEART = 'Fill the Z meter to open the crystal heart!\nTap the star for Night Light.';
 const TERRACE = 'Arrows steer, jump turns, down drops.\nThe star is Z Quake.';
 // Terrace Garden 2's intro is already three lines: its button line fits on one.
@@ -23,7 +23,7 @@ const TERRACE_ONE = 'Arrows steer, jump turns, down drops, the star quakes.';
 export const PHONE_INTROS = {
   'seafoam-bubble': 'Aim with the arrows, throw with the jump button.\nFive or more the same break.',
   'cumulus-circuits': 'Hop with the arrows, spin with the jump button.\nLight up the trees!',
-  'bananalope-chase': 'Catch the bananalope!\nSteer with the arrows, hold the green button to run,\njump the logs, hold the star to Hyper Dash.',
+  'bananalope-chase': `Catch the bananalope!\n${CHASE}`,
   'crystal-heart': 'Fill the Z meter to open the crystal heart!\nTap the star for Night Light.',
   'terrace-garden': 'Plant the terraces!\nArrows steer, jump turns, down drops.\nThe star is Z Quake.',
   // Doors 2 to 5 (2026-11-20): the same button lines under each door's own

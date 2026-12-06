@@ -22,23 +22,24 @@
 // room on its own, no level behind it. Falling off starts the room over,
 // coins and all, and so does going through the door.
 
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { texKey } from '../data/artsets.js?v=198ea89';
-import { bonusRoomFor, roomKeyFor } from '../data/bonusRooms.js?v=198ea89';
-import { introFor } from '../data/phoneIntros.js?v=198ea89';
-import { zebonkyArt, ensureAnims, faceArt, play, FEET_ROW, GRASS_SINK } from '../actors.js?v=198ea89';
-import { addPortalWarp } from '../portalWarp.js?v=198ea89';
-import { tokenIcon, timeTier, tierInfo, earn, held, clock, pawCard } from '../paws.js?v=198ea89';
-import { audio } from '../audio.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
-import { buildDpad } from '../dpad.js?v=198ea89';
-import * as zpower from '../bonus/zpower.js?v=198ea89';
-import * as foam from '../bonus/foam.js?v=198ea89';
-import * as circuits from '../bonus/circuits.js?v=198ea89';
-import * as chase from '../bonus/chase.js?v=198ea89';
-import * as rings from '../bonus/rings.js?v=198ea89';
-import * as terraces from '../bonus/terraces.js?v=198ea89';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { texKey } from '../data/artsets.js?v=34b6efa';
+import { bonusRoomFor, roomKeyFor, BONUS_ROOMS } from '../data/bonusRooms.js?v=34b6efa';
+import { roomFinished } from '../bonusCycle.js?v=34b6efa';
+import { introFor } from '../data/phoneIntros.js?v=34b6efa';
+import { zebonkyArt, ensureAnims, faceArt, play, FEET_ROW, GRASS_SINK } from '../actors.js?v=34b6efa';
+import { addPortalWarp } from '../portalWarp.js?v=34b6efa';
+import { tokenIcon, timeTier, tierInfo, earn, held, clock, pawCard } from '../paws.js?v=34b6efa';
+import { audio } from '../audio.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
+import { buildDpad } from '../dpad.js?v=34b6efa';
+import * as zpower from '../bonus/zpower.js?v=34b6efa';
+import * as foam from '../bonus/foam.js?v=34b6efa';
+import * as circuits from '../bonus/circuits.js?v=34b6efa';
+import * as chase from '../bonus/chase.js?v=34b6efa';
+import * as rings from '../bonus/rings.js?v=34b6efa';
+import * as terraces from '../bonus/terraces.js?v=34b6efa';
 
 const Matter = () => Phaser.Physics.Matter.Matter;
 
@@ -238,7 +239,9 @@ export class BonusRoomScene extends Phaser.Scene {
     this.levelId = data.levelId;
     // The room's own key (bonusRooms.js DOOR_ROOMS): its art, rocks and
     // intro go by the room; its rewards by the level whose door it is.
-    this.roomKey = roomKeyFor(this.levelId);
+    // A level's door says which room it opens now (src/bonusCycle.js); a
+    // test link names the level or the room.
+    this.roomKey = data.roomKey || roomKeyFor(this.levelId);
     this.parentKey = data.parentKey;
     this.test = !!data.test;
     this.inspect = !!data.inspect;
@@ -246,7 +249,7 @@ export class BonusRoomScene extends Phaser.Scene {
     // export as the input for a MOSS repaint.
     this.bare = this.inspect && new URLSearchParams(location.search).has('bare');
     this.retry = !!data.retry;     // test mode, starting over: no opening line
-    this.room = bonusRoomFor(this.levelId);
+    this.room = BONUS_ROOMS[this.roomKey] || bonusRoomFor(this.levelId);
     this.leaving = false;
     this.finished = false;
     this.touch = { left: false, right: false, up: false, down: false, jump: false, blast: false };
@@ -1331,7 +1334,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     const keyLabel = (x, label) => TOUCH_ONLY ? null : this.add.text(x, y + 50, label, text(16, '#ffffff', {
       backgroundColor: 'rgba(43,29,18,0.7)', padding: { x: 6, y: 2 },
     })).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20);
-    keyLabel(MAP_W - 90, 'Z · J · Space');
+    keyLabel(MAP_W - 90, this.room && this.room.zmeter ? '↑ · W' : 'Z · J · Space');
     // Shown only at the door, as in the levels: Up (or this) goes in.
     this.btnDoor = this.add.image(MAP_W - 90, y - 120, 'btn-jump').setScale(0.8).setTint(0xffc93c)
       .setScrollFactor(0).setDepth(20).setAlpha(0.85).setVisible(false).setInteractive();
@@ -1388,7 +1391,10 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
       this.tapAt[tap] = time;
     }
     this.dashTrail(time);
-    this.jumpHeld = [k.SPACE, k.Z, k.J, k.UP, k.W].some((key) => key.isDown) || this.touch.jump
+    // Surf and Slope (a Z meter room): Space is Z power, not jump (Chris,
+    // 2026-12-06: "spacebar be the Z-power button and jump be the top arrow").
+    const jumpKeys = this.room.zmeter ? [k.Z, k.J, k.UP, k.W] : [k.SPACE, k.Z, k.J, k.UP, k.W];
+    this.jumpHeld = jumpKeys.some((key) => key.isDown) || this.touch.jump
       || (this.touch.up && !(this.power && this.power.owns));
     // Up and down, for swimming: up is the jump keys too.
     this.vert = (k.DOWN.isDown || k.S.isDown || this.touch.down ? 1 : 0) - (this.jumpHeld ? 1 : 0);
@@ -1406,7 +1412,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     this.touchDoor = false;
 
     // A jump press waits for the next physics step.
-    if ([k.SPACE, k.Z, k.J, k.UP, k.W].some((key) => Phaser.Input.Keyboard.JustDown(key)) || this.touchJump) {
+    if (jumpKeys.some((key) => Phaser.Input.Keyboard.JustDown(key)) || this.touchJump) {
       this.jumpAsked = true;
       this.jumpPressAt = time;
     }
@@ -2018,6 +2024,21 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
           : `You gathered ${this.coinsGot} of ${this.totalCoins()} tokens.`, true, this.medal));
   }
 
+  // The room's time limit ran out (Surf and Slope; Crystal Heart): it ends
+  // where he is, and the score so far stands (the user, 2026-12-06: "Room
+  // ends, score kept"), like Cumulus Circuits' clock.
+  endEarly(title) {
+    if (this.finished) return;
+    this.finished = true;
+    this.doorHint.setVisible(false);
+    this.btnDoor.setVisible(false);
+    this.medal = this.power ? this.power.medal(this) : this.runMedal(this.runTime());
+    this.medalFresh = this.test ? 0 : earn(this.levelId, 'bonusTime', this.medal.tier);
+    Matter().Body.setStatic(this.ball, true);
+    play(this.shaan, this.art, 'idle');
+    this.time.delayedCall(900, () => this.endCard(title, this.power ? this.power.scoreLine(this) : '', true, this.medal));
+  }
+
   fellOff() {
     if (this.room.runner) { this.backBeforeGap(); return; }
     if (this.power) { this.power.respawn(this); return; }
@@ -2124,6 +2145,7 @@ Zoom ${Math.round(cam.zoom * 100)}%: mouse wheel, + and -, or the buttons`);
     if (this.leaving) return;
     if (this.test) { this.startOver(); return; }
     this.leaving = true;
+    if (won) roomFinished(this.roomKey);
     const cam = this.cameras.main;
     cam.fadeOut(300, 43, 29, 18);
     cam.once('camerafadeoutcomplete', () => {

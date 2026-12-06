@@ -89,13 +89,13 @@ export default [
   "id": "E08",
   "q": "What does a Zebonky's Z-Bolt do when danger is near?",
   "answers": [
-   "It pulses",
+   "It flashes",
    "It falls off",
    "It turns invisible",
    "It plays music"
   ],
-  "hint": "Like a heartbeat speeding up.",
-  "fact": "When a Zebonky triumphs, the Z-Bolt glows brightly."
+  "hint": "Like lightning in a storm.",
+  "fact": "When a Zebonky triumphs, the Z-Bolt pulses."
  },
  {
   "id": "E09",

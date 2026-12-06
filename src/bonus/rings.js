@@ -11,8 +11,9 @@
 // - She goes the way you press and follows the path; pressing toward a
 //   spoke turns her down it (the user tried both, "a is good").
 // - Sparkles (Chris's, her food) along every path charge the Z meter.
-// - Night Light: tap the power key. A tap spends one segment on 5 s of
-//   light, which then runs out by itself; the cave lights up and the
+// - Night Light: tap the power key. A tap spends the whole Z bar (Chris,
+//   2026-12-06: "z power should deplete Z-bar entirely"), 5 s of light for
+//   each segment it had, which then runs out by itself; the cave lights up and the
 //   Zebonkies near her run off, slip away to the pen near the top, and come
 //   back in from it later.
 // - A Zebonky reaching her touches her hair: up to 3 sparkles fly out of her
@@ -20,15 +21,19 @@
 // - The heart's path is sealed until the meter first fills; then it stays
 //   open, and reaching the pad at the heart's foot ends the run. The medal
 //   is for time (provisional numbers).
+// - A time limit (Chris, 2026-12-06: "a time limit like Cumulus Circuit"):
+//   LIMIT_K x the silver time, counting down in the TIME box. At zero the
+//   room ends where she is and the sparkles stand, with a bronze (the user:
+//   "Room ends, score kept").
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { texKey } from '../data/artsets.js?v=198ea89';
-import { tierInfo, clock } from '../paws.js?v=198ea89';
-import { zebonkyArt, ensureAnims, play, faceArt, FEET_ROW } from '../actors.js?v=198ea89';
-import { audio } from '../audio.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { texKey } from '../data/artsets.js?v=34b6efa';
+import { tierInfo, clock } from '../paws.js?v=34b6efa';
+import { zebonkyArt, ensureAnims, play, faceArt, FEET_ROW } from '../actors.js?v=34b6efa';
+import { audio } from '../audio.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
 
 export const owns = true;
 
@@ -39,6 +44,8 @@ const SNAP = 34;          // how near a spoke (px) counts as at it
 const UNITY_K = 0.55;     // her frames on screen
 const ZEB_K = 0.48;
 const NIGHT_SECS = 5;     // seconds of Night Light each meter segment buys
+const LIMIT_K = 1.5;      // the time limit, as a share of the silver time (rounded up to 5 s)
+export const timeLimit = (d) => Math.ceil((d.medal.silver * LIMIT_K) / 5) * 5;
 const FIRST_IN = 1.5;    // seconds before the first Zebonky comes out of the pen
 const NEXT_IN = 1.2;      // and between each one after
 const rad = (d) => d * Math.PI / 180;
@@ -381,6 +388,15 @@ export function step(scene) {
   if (rg.ended) return;
   const dt = 1 / 60;
   rg.t += dt;
+  // Out of time: the room ends here, the sparkles stand.
+  if (rg.t >= timeLimit(D(scene))) {
+    rg.ended = true;
+    rg.shining = false;
+    say(scene, 'Time!');
+    audio.sfx(scene, 'hint');
+    scene.time.delayedCall(1200, () => scene.endEarly("Time's up!"));
+    return;
+  }
   const k = scene.keys;
   const a = rg.auto;
   const input = a ? a.dir : [
@@ -389,17 +405,18 @@ export function step(scene) {
   ];
   const lightHeld = a ? a.light : (k.X.isDown || k.K.isDown || k.F.isDown || k.SPACE.isDown || k.Z.isDown || k.J.isDown
     || rg.touch.light || scene.touch.jump);
-  // Night Light: a tap spends one segment on NIGHT_SECS of light, which then
-  // runs out by itself (Chris, 2026-11-20: "don't like having to hold to use
-  // night light, would like it to just run for a certain amount of time
-  // before running out"). One segment a tap, not the whole meter: she needs
-  // a full meter to open the heart. It was held, draining `drain` a second;
-  // `drain` in the data is no longer used.
+  // Night Light: a tap runs by itself (Chris, 2026-11-20: "would like it to
+  // just run for a certain amount of time before running out") and spends
+  // the whole bar (Chris, 2026-12-06), NIGHT_SECS for each segment it had,
+  // so a full bar is 25 s. The bar drains as it runs and is empty at the
+  // end, but for sparkles she picks up meanwhile, which count for next time.
+  // The heart opens the first time the bar is full and stays open, so a tap
+  // from a full bar doesn't close it. `drain` in the data is no longer used.
   const m = rg.meter;
   const lightTap = lightHeld && !rg.lightWas;
   rg.lightWas = lightHeld;
   if (lightTap && !rg.shining && m.fill >= 1) {
-    rg.shining = true; rg.shineT = 0; rg.shineLeft = NIGHT_SECS;
+    rg.shining = true; rg.shineT = 0; rg.shineLeft = NIGHT_SECS * m.fill;
     audio.sfx(scene, 'energy');
     say(scene, 'Night Light!');
   }
@@ -407,7 +424,7 @@ export function step(scene) {
     m.fill = Math.max(0, m.fill - dt / NIGHT_SECS);
     rg.shineT += dt;
     rg.shineLeft -= dt;
-    if (rg.shineLeft <= 0 || m.fill <= 0) rg.shining = false;
+    if (rg.shineLeft <= 0) rg.shining = false;
   }
   rg.lit = Math.max(0, Math.min(1, rg.lit + (rg.shining ? 4 : -2) * dt));
   stepUnity(scene, input, dt);
@@ -533,7 +550,9 @@ export function update(scene, time) {
   rg.btn.setAlpha(can ? 1 : 0.65);
   rg.btnLabel.setAlpha(can ? 1 : 0.4);
   rg.sparkText.setText(`${rg.got} / ${rg.total}`);
-  rg.timeText.setText(clock(Math.floor(rg.t)));
+  const left = Math.max(0, timeLimit(D(scene)) - rg.t);
+  rg.timeText.setText(clock(Math.ceil(left)));
+  rg.timeText.setColor(left <= 10 ? '#b3261e' : COLORS.inkCss);
   rg.hint.setVisible(!rg.heartOpen);
 }
 
@@ -547,6 +566,7 @@ export function medal(scene) {
 }
 export function scoreLine(scene) {
   const rg = scene.rg;
+  if (!rg.reached) return `Out of time, with ${rg.got} sparkles.`;
   return `You reached the crystal heart in ${rg.t.toFixed(1)} seconds, with ${rg.got} sparkles.`;
 }
 export function scoreRow(scene, med) {

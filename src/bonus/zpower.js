@@ -13,7 +13,8 @@
 // let's just give it a time limit".
 // - Boulders (`cracked` in the data) sit on the path, low enough to jump.
 //   Without Z power he bounces off them.
-// - Z power: tap X, K or F (or the star button) with at least one segment.
+// - Z power: tap Space (Chris, 2026-12-06), X, K or F (or the star button)
+//   with at least one segment. Up jumps.
 //   It runs by itself for POWER_SECS for each segment he had when he tapped,
 //   never more than MAX_POWER_SECS (Super Z power, from a full meter, too),
 //   a fixed time limit; grubberries he gets meanwhile charge the meter for
@@ -27,17 +28,19 @@
 // - Score = grubberries + 10 x Z-bolts. Gold at 90% of the room's most,
 //   silver at 60%, bronze for finishing. Time isn't scored.
 // - Fall through a gap and he's put back on the last ground he stood on.
+// - A time limit (`timeLimit`, seconds, from make_surf_slope.py; Chris,
+//   2026-12-06): at zero the room ends where he is and the score stands.
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
-import { texKey } from '../data/artsets.js?v=198ea89';
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { tierInfo } from '../paws.js?v=198ea89';
-import { audio } from '../audio.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
+import { texKey } from '../data/artsets.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { tierInfo, clock } from '../paws.js?v=34b6efa';
+import { audio } from '../audio.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
 
 // On a phone Z power is the star button (2026-11-20).
-const POWER_HINT = TOUCH_ONLY ? 'Tap the star for Z power!' : 'Tap X for Z power!';
+const POWER_HINT = TOUCH_ONLY ? 'Tap the star for Z power!' : 'Tap Space for Z power!';
 const WALL_HINT = 'Super Z power! (a full meter)';
 
 // 5 grubberries a segment (8 before 2026-11-20: the courses now have about
@@ -73,6 +76,7 @@ export function reset(scene) {
     berryTotal: 0, boltTotal: 0,
     powerOn: false, superOn: false, tapWas: false,
     facing: 1, holdBlast: false, toldAt: 0, lastIsl: null, sparkAt: 0, trailAt: 0,
+    timeLeft: scene.room && scene.room.timeLimit ? scene.room.timeLimit : 0,
   };
 }
 
@@ -231,6 +235,11 @@ export function buildHud(scene) {
     .setOrigin(0, 0.5).setScrollFactor(0).setDepth(21);
   zp.scoreText = scene.add.text(MAP_W - 130, 58, 'Score 0', heading(24, COLORS.yellowCss, { stroke: COLORS.inkCss, strokeThickness: 6 }))
     .setOrigin(0, 0.5).setScrollFactor(0).setDepth(21);
+  // The time left, under the counters (red in the last 10 s).
+  if (zp.timeLeft) {
+    zp.timeText = scene.add.text(MAP_W - 230, 124, `Time ${clock(Math.ceil(zp.timeLeft))}`, heading(26, '#ffffff', { stroke: COLORS.inkCss, strokeThickness: 6 }))
+      .setOrigin(0, 0.5).setScrollFactor(0).setDepth(21);
+  }
   // The Z power touch button (tap it), beside the jump button with the
   // other rooms' power buttons (2026-11-20; it was under the meter's right
   // end, too far from a thumb on a phone).
@@ -241,7 +250,7 @@ export function buildHud(scene) {
   btn.on('pointerup', up);
   btn.on('pointerout', up);
   zp.btn = btn;
-  zp.btnLabel = scene.add.text(MAP_W - 210, MAP_H - 30, 'X · K · F', text(15, '#ffffff', {
+  zp.btnLabel = scene.add.text(MAP_W - 210, MAP_H - 30, 'Space · X', text(15, '#ffffff', {
     backgroundColor: 'rgba(43,29,18,0.7)', padding: { x: 6, y: 2 },
   })).setOrigin(0.5, 0).setScrollFactor(0).setDepth(21).setAlpha(0.4).setVisible(!TOUCH_ONLY);
 }
@@ -387,8 +396,19 @@ export function update(scene, time, delta) {
   const b = scene.ball;
   const m = zp.meter;
   // the power key: a tap (press, not hold) starts Z power
-  zp.holdBlast = k.X.isDown || k.K.isDown || k.F.isDown || !!scene.touch.blast;
+  zp.holdBlast = k.SPACE.isDown || k.X.isDown || k.K.isDown || k.F.isDown || !!scene.touch.blast;
   if (zp.holdBlast && !zp.tapWas) tapPower(scene, time);
+  // The time limit: counts down from the start (not in inspection mode).
+  if (zp.timeText && !scene.finished) {
+    zp.timeLeft = Math.max(0, zp.timeLeft - delta / 1000);
+    zp.timeText.setText(`Time ${clock(Math.ceil(zp.timeLeft))}`);
+    zp.timeText.setColor(zp.timeLeft <= 10 ? '#ff6b5e' : '#ffffff');
+    if (zp.timeLeft <= 0) {
+      audio.sfx(scene, 'hint');
+      scene.endEarly("Time's up!");
+      return;
+    }
+  }
   zp.tapWas = zp.holdBlast;
   // Pickups.
   const near = (s, r) => !s.got && !s.hidden && Math.abs(s.x - b.position.x) < r && Math.abs(s.y - b.position.y) < r;

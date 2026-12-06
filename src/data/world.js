@@ -10,6 +10,11 @@ export const MAP_H = 787;
 
 export const START_NODE = 'dorsal-1';
 
+// The one level in each area with a bonus level door (the user, 2026-12-06:
+// "pick a level in each biome ... That level always has the door"). Which
+// door is open, and to which room: src/bonusCycle.js.
+export const BONUS_DOOR_LEVEL = 3;
+
 export const BIOMES = {
   dorsal: {
     name: 'Dorsal Cove',
@@ -217,13 +222,15 @@ Object.entries(CHAINS).forEach(([biome, chain]) => {
       name: `${b.name} ${n}`,
       kind: 'level',
       layout: id,
-      hasSecret: true, // every level hides a bonus exit (a secret door)
+      hasSecret: n === BONUS_DOOR_LEVEL, // the area's bonus level door (src/bonusCycle.js)
       color: b.color,
       items: b.items,
     };
   });
 });
-LEVELS.unchartedW = { ...BIOMES.unchartedW, biome: 'unchartedW', x: 110, y: 300 };
+// (The Uncharted West's dot and its route from the top of Mt. Tanzan came
+// off the map on 2026-12-06, the user: "We don't have the uncharted west
+// yet". Its BIOMES entry stays for later.)
 
 // A level id to play. Demos, designer tests and older files name a whole
 // biome ('cumulus', 'dorsal'): that means the biome's first level.
@@ -250,6 +257,4 @@ PATHS.push(
   { from: 'canopy-5', to: 'squvannahs-1', exit: 'normal', bend: 10 },
   { from: 'canopy-5', to: 'magenta-1', exit: 'normal', bend: 60 },
   { from: 'canopy-5', to: 'seafoam-1', exit: 'normal', bend: -40 },
-  // The secret door at the top of Mt. Tanzan.
-  { from: 'magenta-5', to: 'unchartedW', exit: 'secret', bend: 30 },
 );

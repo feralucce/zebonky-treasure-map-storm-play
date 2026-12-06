@@ -9,8 +9,8 @@
 // star), never from replaying, so they can't be farmed and a save code can
 // rebuild them exactly.
 
-import { LEVELS } from './data/world.js?v=198ea89';
-import { state } from './state.js?v=198ea89';
+import { LEVELS } from './data/world.js?v=34b6efa';
+import { state } from './state.js?v=34b6efa';
 
 export const POINTS = { clear: 100, treasure: 20, bonus: 150, tamed: 100 };
 
@@ -42,5 +42,8 @@ export function rewardTotals() {
   let stars = 0;
   STAR_LEVELS.forEach((id) => { stars += starCount(id); });
   const points = Object.keys(LEVELS).reduce((sum, id) => sum + pointsFor(id), 0);
-  return { stars, maxStars: STAR_LEVELS.length * 3, points };
+  // Three stars a level, two where there's no bonus door (2026-12-06: one
+  // door level per area).
+  const maxStars = STAR_LEVELS.reduce((n, id) => n + (LEVELS[id] && LEVELS[id].hasSecret ? 3 : 2), 0);
+  return { stars, maxStars, points };
 }

@@ -95,7 +95,7 @@ export default [
    "A heart"
   ],
   "hint": "You see it flash in a storm.",
-  "fact": "It's called the Z-Bolt, and it glows when a Zebonky wins."
+  "fact": "It's called the Z-Bolt, and it pulses when a Zebonky wins."
  },
  {
   "id": "J09",

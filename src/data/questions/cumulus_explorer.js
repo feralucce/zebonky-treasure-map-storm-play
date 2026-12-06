@@ -137,13 +137,13 @@ export default [
   "id": "E12",
   "q": "What does a Zebonky's Z-Bolt do when it triumphs?",
   "answers": [
-   "Glows brightly",
+   "Pulses",
    "Falls off",
    "Turns into a banana",
    "Goes quiet"
   ],
-  "hint": "It lights up.",
-  "fact": "When danger is near, it pulses instead."
+  "hint": "Like a happy heartbeat.",
+  "fact": "When danger is near, it flashes instead."
  },
  {
   "id": "E13",

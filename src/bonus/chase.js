@@ -9,13 +9,16 @@
 //   forks round a giant tree. Drawn as a pseudo-3D road, the way older
 //   racing games did it: the trail is cut into segments, each projected to
 //   the screen, and everything on it grows as it comes closer.
-// - We drive him: up (or the go button) speeds him up, letting go slows him;
-//   left and right steer anywhere across the trail (free steering).
+// - Charlie runs forward on her own (Chris, 2026-12-06: "Would like Charlie to
+//   automatically run forward, top arrow key to jump, and spacebar for z
+//   power"; it was up, or the green go button, to run); left and right
+//   steer anywhere across the trail (free steering).
 // - Obstacles (rocks, stumps, mud, fallen trunks) slow him when he hits one:
 //   steer round them, no jump.
 // - Bananlers charge the Z meter: lines of them across the trail, and more
 //   the bananalope sheds as it runs.
-// - Hyper Dash: hold the power key. It needs at least one segment to start
+// - Up (or W, Z, J, the jump button) jumps the logs.
+// - Hyper Dash: hold the power key (Space, X, K or F, or the star). It needs at least one segment to start
 //   and drains the meter as long as he boosts. Started from a full meter
 //   it's a super boost: faster, and unstoppable (he smashes through
 //   obstacles).
@@ -23,14 +26,14 @@
 //   the medal is for how fast. A cap (90 s) ends it anyway.
 // All the numbers are provisional (the user: tweak once played).
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { texKey } from '../data/artsets.js?v=198ea89';
-import { tierInfo, clock } from '../paws.js?v=198ea89';
-import { audio } from '../audio.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { bandId } from './band.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { texKey } from '../data/artsets.js?v=34b6efa';
+import { tierInfo, clock } from '../paws.js?v=34b6efa';
+import { audio } from '../audio.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { bandId } from './band.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
 
 const SEG = 200;              // a segment's length (world units)
 const ROAD = 700;             // the trail's half-width (world units)
@@ -270,18 +273,11 @@ export function buildHud(scene) {
   ch.btn.on('pointerdown', () => { ch.touchBoost = true; });
   ch.btn.on('pointerup', () => { ch.touchBoost = false; });
   ch.btn.on('pointerout', () => { ch.touchBoost = false; });
-  ch.btnLabel = scene.add.text(MAP_W - 210, MAP_H - 30, 'X · K · F', text(15, '#ffffff', {
+  ch.btnLabel = scene.add.text(MAP_W - 210, MAP_H - 30, 'Space · X', text(15, '#ffffff', {
     backgroundColor: 'rgba(43,29,18,0.7)', padding: { x: 6, y: 2 },
   })).setOrigin(0.5, 0).setScrollFactor(0).setDepth(21).setAlpha(0.4).setVisible(!TOUCH_ONLY);
-  // touch: a go button (held to run); the scene's jump button jumps
-  const goBtn = scene.add.image(MAP_W - 330, y, 'btn-jump').setScale(0.8).setTint(0x7dff7a).setScrollFactor(0).setDepth(20).setAlpha(0.75).setInteractive();
-  goBtn.on('pointerdown', () => { ch.touchGo = true; goBtn.setAlpha(1); });
-  const goUp = () => { ch.touchGo = false; goBtn.setAlpha(0.75); };
-  goBtn.on('pointerup', goUp);
-  goBtn.on('pointerout', goUp);
-  scene.add.text(MAP_W - 330, MAP_H - 30, '↑ · W', text(15, '#ffffff', {
-    backgroundColor: 'rgba(43,29,18,0.7)', padding: { x: 6, y: 2 },
-  })).setOrigin(0.5, 0).setScrollFactor(0).setDepth(21).setVisible(!TOUCH_ONLY);
+  // (No go button since 2026-12-06: she runs on her own. The scene's jump
+  // button jumps.)
   // 3, 2, 1, GO! after the intro
   const big = (msg, color) => scene.add.text(MAP_W / 2, MAP_H / 2 - 110, msg, heading(96, color, {
     stroke: COLORS.inkCss, strokeThickness: 14,
@@ -313,8 +309,9 @@ export function step(scene, time, dir) {
     scene.cameras.main.setScroll(0, 0);
     Phaser.Physics.Matter.Matter.Body.setStatic(scene.ball, true);
     scene.shaan.setVisible(false);   // Charlie is drawn from behind instead
-    // the jump keys, as events (up and W run, so they don't jump)
-    scene.input.keyboard.on('keydown', (ev) => { if (['Space', 'KeyZ', 'KeyJ'].includes(ev.code) && !ev.repeat) ch.jumpQ = true; });
+    // the jump keys, as events: up and W (Chris, 2026-12-06), Z and J.
+    // Space is Hyper Dash now, not a jump.
+    scene.input.keyboard.on('keydown', (ev) => { if (['ArrowUp', 'KeyW', 'KeyZ', 'KeyJ'].includes(ev.code) && !ev.repeat) ch.jumpQ = true; });
   }
   scene.jumpAsked = false;
   if (ch.ended) return;
@@ -323,12 +320,15 @@ export function step(scene, time, dir) {
   const k = scene.keys;
   const a = ch.auto;
   const steer = a ? a.steer : dir;
-  const go = a ? a.go : (k.UP.isDown || k.W.isDown || ch.touchGo || !!scene.touch.up);
+  // Charlie always runs (the test player's `go` still works, for its old runs).
+  const go = a ? a.go !== false : true;
+  // the D-pad's up jumps too
+  if (scene.tappedV === -1) { ch.jumpQ = true; scene.tappedV = 0; }
   const touchJ = !!scene.touch.jump;
   const jumpPress = a ? a.jump : (ch.jumpQ || (touchJ && !ch.touchWas));
   ch.touchWas = touchJ;
   ch.jumpQ = false;
-  const boostHeld = a ? a.boost : (k.X.isDown || k.K.isDown || k.F.isDown || ch.touchBoost);
+  const boostHeld = a ? a.boost : (k.SPACE.isDown || k.X.isDown || k.K.isDown || k.F.isDown || ch.touchBoost);
   if (!ch.go) return;
   ch.t += dt;
   // the jump: over logs (and anything else low)

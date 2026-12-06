@@ -15,26 +15,26 @@
 
 // This is the Explorer bank. Junior Explorer and Pioneer have their own
 // (questions_junior.js, questions_pioneer.js), copies of this one for now.
-import { JUNIOR_QUESTIONS } from './questions_junior.js?v=198ea89';
-import { PIONEER_QUESTIONS } from './questions_pioneer.js?v=198ea89';
-import dorsalJunior from './questions/dorsal_junior.js?v=198ea89';
-import dorsalExplorer from './questions/dorsal_explorer.js?v=198ea89';
-import dorsalPioneer from './questions/dorsal_pioneer.js?v=198ea89';
-import cumulusJunior from './questions/cumulus_junior.js?v=198ea89';
-import cumulusExplorer from './questions/cumulus_explorer.js?v=198ea89';
-import cumulusPioneer from './questions/cumulus_pioneer.js?v=198ea89';
-import canopyJunior from './questions/canopy_junior.js?v=198ea89';
-import canopyExplorer from './questions/canopy_explorer.js?v=198ea89';
-import canopyPioneer from './questions/canopy_pioneer.js?v=198ea89';
-import squvannahsJunior from './questions/squvannahs_junior.js?v=198ea89';
-import squvannahsExplorer from './questions/squvannahs_explorer.js?v=198ea89';
-import squvannahsPioneer from './questions/squvannahs_pioneer.js?v=198ea89';
-import seafoamJunior from './questions/seafoam_junior.js?v=198ea89';
-import seafoamExplorer from './questions/seafoam_explorer.js?v=198ea89';
-import seafoamPioneer from './questions/seafoam_pioneer.js?v=198ea89';
-import magentaJunior from './questions/magenta_junior.js?v=198ea89';
-import magentaExplorer from './questions/magenta_explorer.js?v=198ea89';
-import magentaPioneer from './questions/magenta_pioneer.js?v=198ea89';
+import { JUNIOR_QUESTIONS } from './questions_junior.js?v=34b6efa';
+import { PIONEER_QUESTIONS } from './questions_pioneer.js?v=34b6efa';
+import dorsalJunior from './questions/dorsal_junior.js?v=34b6efa';
+import dorsalExplorer from './questions/dorsal_explorer.js?v=34b6efa';
+import dorsalPioneer from './questions/dorsal_pioneer.js?v=34b6efa';
+import cumulusJunior from './questions/cumulus_junior.js?v=34b6efa';
+import cumulusExplorer from './questions/cumulus_explorer.js?v=34b6efa';
+import cumulusPioneer from './questions/cumulus_pioneer.js?v=34b6efa';
+import canopyJunior from './questions/canopy_junior.js?v=34b6efa';
+import canopyExplorer from './questions/canopy_explorer.js?v=34b6efa';
+import canopyPioneer from './questions/canopy_pioneer.js?v=34b6efa';
+import squvannahsJunior from './questions/squvannahs_junior.js?v=34b6efa';
+import squvannahsExplorer from './questions/squvannahs_explorer.js?v=34b6efa';
+import squvannahsPioneer from './questions/squvannahs_pioneer.js?v=34b6efa';
+import seafoamJunior from './questions/seafoam_junior.js?v=34b6efa';
+import seafoamExplorer from './questions/seafoam_explorer.js?v=34b6efa';
+import seafoamPioneer from './questions/seafoam_pioneer.js?v=34b6efa';
+import magentaJunior from './questions/magenta_junior.js?v=34b6efa';
+import magentaExplorer from './questions/magenta_explorer.js?v=34b6efa';
+import magentaPioneer from './questions/magenta_pioneer.js?v=34b6efa';
 
 export const QUESTIONS = {
   dorsal: [
@@ -1152,7 +1152,7 @@ export const QUESTIONS = {
       q: 'What lightning symbol does every Zebonky have on its chest?',
       answers: ['A Z-Bolt', 'A Z-Star', 'A Z-Moon', 'A Z-Heart'],
       hint: 'A zigzag like lightning.',
-      fact: 'A Z-Bolt pulses in danger and glows when a Zebonky wins.',
+      fact: 'A Z-Bolt pulses when a Zebonky wins and flashes in danger.',
     },
     {
       q: 'A volcano that is sleeping but could wake up someday is called...',
@@ -1215,10 +1215,10 @@ export const QUESTIONS = {
       fact: 'Zebonkia has grasslands, rainforest, beaches, dunes and mountains.',
     },
     {
-      q: "A Zebonky's Z-Bolt pulses when there is...",
+      q: "A Zebonky's Z-Bolt flashes when there is...",
       answers: ['Danger', 'Lunch', 'Music', 'Snow'],
       hint: 'It is a warning sign.',
-      fact: 'When a Zebonky wins, the Z-Bolt glows instead.',
+      fact: 'When a Zebonky wins, the Z-Bolt pulses instead.',
     },
     {
       q: 'Lava that cools super fast can make shiny black glass called...',

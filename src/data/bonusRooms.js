@@ -39,14 +39,14 @@
 // Cove first (the user, 2026-11-02): hills and curves, geysers, upward
 // waterfalls.
 
-import { SURF_AND_SLOPE } from './rooms/surfAndSlope.js?v=198ea89';
-import { SURF_AND_SLOPE_DOORS } from './rooms/surfAndSlopeDoors.js?v=198ea89';
-import { BREAK_THE_BUBBLE } from './rooms/breakTheBubble.js?v=198ea89';
-import { CUMULUS_CIRCUITS } from './rooms/cumulusCircuits.js?v=198ea89';
-import { BANANALOPE_CHASE } from './rooms/bananalopeChase.js?v=198ea89';
-import { CRYSTAL_HEART } from './rooms/crystalHeart.js?v=198ea89';
-import { CRYSTAL_HEART_2, CRYSTAL_HEART_3, CRYSTAL_HEART_4, CRYSTAL_HEART_5 } from './rooms/crystalHeartDoors.js?v=198ea89';
-import { TERRACE_GARDEN, TERRACE_GARDEN_2, TERRACE_GARDEN_3, TERRACE_GARDEN_4, TERRACE_GARDEN_5 } from './rooms/terraceGarden.js?v=198ea89';
+import { SURF_AND_SLOPE } from './rooms/surfAndSlope.js?v=34b6efa';
+import { SURF_AND_SLOPE_DOORS } from './rooms/surfAndSlopeDoors.js?v=34b6efa';
+import { BREAK_THE_BUBBLE } from './rooms/breakTheBubble.js?v=34b6efa';
+import { CUMULUS_CIRCUITS } from './rooms/cumulusCircuits.js?v=34b6efa';
+import { BANANALOPE_CHASE } from './rooms/bananalopeChase.js?v=34b6efa';
+import { CRYSTAL_HEART } from './rooms/crystalHeart.js?v=34b6efa';
+import { CRYSTAL_HEART_2, CRYSTAL_HEART_3, CRYSTAL_HEART_4, CRYSTAL_HEART_5 } from './rooms/crystalHeartDoors.js?v=34b6efa';
+import { TERRACE_GARDEN, TERRACE_GARDEN_2, TERRACE_GARDEN_3, TERRACE_GARDEN_4, TERRACE_GARDEN_5 } from './rooms/terraceGarden.js?v=34b6efa';
 
 export const BONUS_ROOMS = {
   'dorsal-1': {
@@ -567,7 +567,7 @@ BONUS_ROOMS['cumulus-circuits'] = CUMULUS_CIRCUITS;
 // import sits here, beside them (imports are read first wherever they are).
 import {
   CUMULUS_CIRCUITS_2, CUMULUS_CIRCUITS_3, CUMULUS_CIRCUITS_4, CUMULUS_CIRCUITS_5,
-} from './rooms/cumulusCircuitsDoors.js?v=198ea89';
+} from './rooms/cumulusCircuitsDoors.js?v=34b6efa';
 BONUS_ROOMS['cumulus-circuits-2'] = CUMULUS_CIRCUITS_2;
 BONUS_ROOMS['cumulus-circuits-3'] = CUMULUS_CIRCUITS_3;
 BONUS_ROOMS['cumulus-circuits-4'] = CUMULUS_CIRCUITS_4;
@@ -579,7 +579,7 @@ BONUS_ROOMS['bananalope-chase'] = BANANALOPE_CHASE;
 // Charlie's doors 2 to 5 (the user, 2026-11-20: one for each bonus door, the
 // same chase, longer and busier each door), made by the same script into the
 // same file. Imported here so this block is all Charlie's.
-import { BANANALOPE_CHASE_2, BANANALOPE_CHASE_3, BANANALOPE_CHASE_4, BANANALOPE_CHASE_5 } from './rooms/bananalopeChase.js?v=198ea89';
+import { BANANALOPE_CHASE_2, BANANALOPE_CHASE_3, BANANALOPE_CHASE_4, BANANALOPE_CHASE_5 } from './rooms/bananalopeChase.js?v=34b6efa';
 BONUS_ROOMS['bananalope-chase-2'] = BANANALOPE_CHASE_2;
 BONUS_ROOMS['bananalope-chase-3'] = BANANALOPE_CHASE_3;
 BONUS_ROOMS['bananalope-chase-4'] = BANANALOPE_CHASE_4;
@@ -611,7 +611,7 @@ BONUS_ROOMS['terrace-garden-5'] = TERRACE_GARDEN_5;
 // Ricky's Storm Canopy's. The older rooms kept under level ids (Cannonball
 // Cove and the rest, dorsal-1 to 5 and cumulus-1 above) no longer open from
 // a door.
-const DOOR_SETS = {
+export const DOOR_SETS = {
   dorsal: 'dorsal-surf',          // Shaan: Surf and Slope
   cumulus: 'bananalope-chase',    // Charlie: Chase the Bananalope
   canopy: 'cumulus-circuits',     // Ricky: Cumulus Circuits

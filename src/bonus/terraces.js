@@ -33,14 +33,14 @@
 //   seal the weed rows under it until a Z Quake (in the headless test the
 //   two together halved what a kid planted).
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { texKey } from '../data/artsets.js?v=198ea89';
-import { tierInfo, clock } from '../paws.js?v=198ea89';
-import { play, FEET_ROW } from '../actors.js?v=198ea89';
-import { audio } from '../audio.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { texKey } from '../data/artsets.js?v=34b6efa';
+import { tierInfo, clock } from '../paws.js?v=34b6efa';
+import { play, FEET_ROW } from '../actors.js?v=34b6efa';
+import { audio } from '../audio.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
 
 export const owns = true;
 

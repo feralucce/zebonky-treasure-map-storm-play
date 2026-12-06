@@ -1,16 +1,16 @@
-import { MAP_W, MAP_H } from './data/world.js?v=198ea89';
-import { state } from './state.js?v=198ea89';
-import { audio } from './audio.js?v=198ea89';
-import { BootScene } from './scenes/Boot.js?v=198ea89';
-import { OverworldScene } from './scenes/Overworld.js?v=198ea89';
-import { PlatformerScene } from './scenes/Platformer.js?v=198ea89';
-import { QuizScene } from './scenes/Quiz.js?v=198ea89';
-import { BonusScene } from './scenes/Bonus.js?v=198ea89';
-import { BonusRoomScene } from './scenes/BonusRoom.js?v=198ea89';
-import { SaveMenuScene } from './scenes/SaveMenu.js?v=198ea89';
-import { CharacterMenuScene } from './scenes/CharacterMenu.js?v=198ea89';
-import { LevelEndScene } from './scenes/LevelEnd.js?v=198ea89';
-import { takeLinkSave } from './savecode.js?v=198ea89';
+import { MAP_W, MAP_H } from './data/world.js?v=34b6efa';
+import { state } from './state.js?v=34b6efa';
+import { audio } from './audio.js?v=34b6efa';
+import { BootScene } from './scenes/Boot.js?v=34b6efa';
+import { OverworldScene } from './scenes/Overworld.js?v=34b6efa';
+import { PlatformerScene } from './scenes/Platformer.js?v=34b6efa';
+import { QuizScene } from './scenes/Quiz.js?v=34b6efa';
+import { BonusScene } from './scenes/Bonus.js?v=34b6efa';
+import { BonusRoomScene } from './scenes/BonusRoom.js?v=34b6efa';
+import { SaveMenuScene } from './scenes/SaveMenu.js?v=34b6efa';
+import { CharacterMenuScene } from './scenes/CharacterMenu.js?v=34b6efa';
+import { LevelEndScene } from './scenes/LevelEnd.js?v=34b6efa';
+import { takeLinkSave } from './savecode.js?v=34b6efa';
 
 state.load();
 // Opened from a save link: the map asks before loading it.

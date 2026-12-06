@@ -7,16 +7,20 @@
 // was answered (or a note says that's what earns it). A biome finished
 // before has an extra dot that leads back out to the whole map.
 
-import { LEVELS, PATHS, MAP_W, MAP_H, BIOMES, PLAY_BIOMES, biomeLevels } from '../data/world.js?v=198ea89';
-import { state, pathKey } from '../state.js?v=198ea89';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=198ea89';
-import { audio, fullscreenButton, musicButton } from '../audio.js?v=198ea89';
-import { BUILD } from '../version.js?v=198ea89';
-import { starsFor, rewardTotals } from '../rewards.js?v=198ea89';
-import { totalPaws } from '../paws.js?v=198ea89';
-import { showCompanionCard } from '../companionCard.js?v=198ea89';
-import { showDifficultyMenu } from '../difficultyMenu.js?v=198ea89';
-import { paintIn } from '../mapReveal.js?v=198ea89';
+import { LEVELS, PATHS, MAP_W, MAP_H, BIOMES, PLAY_BIOMES, biomeLevels } from '../data/world.js?v=34b6efa';
+import { state, pathKey } from '../state.js?v=34b6efa';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
+import { audio, fullscreenButton, musicButton } from '../audio.js?v=34b6efa';
+import { BUILD } from '../version.js?v=34b6efa';
+import { starsFor, rewardTotals } from '../rewards.js?v=34b6efa';
+import { totalPaws } from '../paws.js?v=34b6efa';
+import { showCompanionCard } from '../companionCard.js?v=34b6efa';
+import { showDifficultyMenu } from '../difficultyMenu.js?v=34b6efa';
+import { paintIn } from '../mapReveal.js?v=34b6efa';
+import { isDoorOpen } from '../bonusCycle.js?v=34b6efa';
+
+// A bonus door level's dot (the portal block's violet).
+const BONUS_DOT = 0x9b5fe0;
 
 const WALK_SPEED = 280;     // map px per second
 const DOT_SPACING = 18;     // px between paw prints on a path
@@ -668,6 +672,15 @@ export class OverworldScene extends Phaser.Scene {
     this.nodes = {};
     Object.entries(LEVELS).forEach(([id, lvl]) => {
       const c = this.add.container(lvl.x, lvl.y);
+      // A bonus door level's glow, under its dot: pulses while its door is
+      // open (the user, 2026-12-06).
+      if (lvl.hasSecret) {
+        c.glow = this.add.graphics();
+        c.glow.fillStyle(BONUS_DOT, 0.55).fillCircle(0, 0, 24);
+        c.glow.fillStyle(0xffffff, 0.35).fillCircle(0, 0, 17);
+        c.add(c.glow);
+        this.tweens.add({ targets: c.glow, alpha: 0.15, scale: 1.25, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      }
       c.g = this.add.graphics();
       c.add(c.g);
       if (lvl.n) c.add(this.add.text(0, 0, String(lvl.n), heading(16)).setOrigin(0.5, 0.55));
@@ -723,9 +736,13 @@ export class OverworldScene extends Phaser.Scene {
       const big = lvl.kind === 'final';
       const r = big ? 21 : 12;
       let fill = COLORS.yellow;
-      if (lvl.hasSecret && !state.foundSecret(id)) fill = COLORS.red;
       if (lvl.kind === 'final') fill = COLORS.red;
-      if (state.isCleared(id) && !(lvl.hasSecret && !state.foundSecret(id))) fill = COLORS.green;
+      if (state.isCleared(id)) fill = COLORS.green;
+      // The area's bonus door level is always its own colour (Chris, 2026-12-06:
+      // "levels with a bonus round are a different color than regular levels",
+      // like Mario's secret-exit dots), and glows while its door is open.
+      if (lvl.hasSecret) fill = BONUS_DOT;
+      if (c.glow) c.glow.setVisible(isDoorOpen(id));
 
       // dot
       g.fillStyle(COLORS.ink, 1);
@@ -875,7 +892,9 @@ export class OverworldScene extends Phaser.Scene {
     if (lvl.kind === 'level') {
       const s = starsFor(id);
       const star = (on) => (on ? '★' : '☆');
-      hint = `${star(s.crates)} Crates   ${star(s.bonus)} Bonus   ${star(s.tamed)} Tamed`;
+      // (only an area's bonus door level has a Bonus star, 2026-12-06)
+      hint = lvl.hasSecret ? `${star(s.crates)} Crates   ${star(s.bonus)} Bonus   ${star(s.tamed)} Tamed`
+        : `${star(s.crates)} Crates   ${star(s.tamed)} Tamed`;
     }
     if (lvl.kind === 'final') hint = 'The Z-Stone waits inside the volcano.';
     this.panelHint.setText(hint);

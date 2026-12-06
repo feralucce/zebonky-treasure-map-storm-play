@@ -1120,7 +1120,7 @@ export const JUNIOR_QUESTIONS = {
       q: 'What lightning symbol does every Zebonky have on its chest?',
       answers: ['A Z-Bolt', 'A Z-Star', 'A Z-Moon', 'A Z-Heart'],
       hint: 'A zigzag like lightning.',
-      fact: 'A Z-Bolt pulses in danger and glows when a Zebonky wins.',
+      fact: 'A Z-Bolt pulses when a Zebonky wins and flashes in danger.',
     },
     {
       q: 'A volcano that is sleeping but could wake up someday is called...',
@@ -1183,10 +1183,10 @@ export const JUNIOR_QUESTIONS = {
       fact: 'Zebonkia has grasslands, rainforest, beaches, dunes and mountains.',
     },
     {
-      q: "A Zebonky's Z-Bolt pulses when there is...",
+      q: "A Zebonky's Z-Bolt flashes when there is...",
       answers: ['Danger', 'Lunch', 'Music', 'Snow'],
       hint: 'It is a warning sign.',
-      fact: 'When a Zebonky wins, the Z-Bolt glows instead.',
+      fact: 'When a Zebonky wins, the Z-Bolt pulses instead.',
     },
     {
       q: 'Lava that cools super fast can make shiny black glass called...',

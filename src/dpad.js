@@ -8,9 +8,9 @@
 // the old left and right buttons were, and calls onPress(dir) each time an
 // arm starts being held, for the one-shot actions (a door, a tile hop).
 // scene.touch is looked up each time: some scenes replace that object.
-import { MAP_H } from './data/world.js?v=198ea89';
-import { TOUCH_ONLY } from './touch.js?v=198ea89';
-import { text } from './theme.js?v=198ea89';
+import { MAP_H } from './data/world.js?v=34b6efa';
+import { TOUCH_ONLY } from './touch.js?v=34b6efa';
+import { text } from './theme.js?v=34b6efa';
 
 // Sized so its right arm stops short of Cumulus Circuits' board (x 244).
 export const DPAD_X = 124;

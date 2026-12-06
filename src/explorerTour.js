@@ -11,9 +11,9 @@
 // the pool, swim, tread water, swim, hop out, run, idle; then it starts
 // over. Her frames are the new rig strips (assets/player/explorer_walk_v2/).
 
-import { TILE, DRAWN } from './data/levels.js?v=198ea89';
-import { text } from './theme.js?v=198ea89';
-import { GRASS_SINK } from './actors.js?v=198ea89';
+import { TILE, DRAWN } from './data/levels.js?v=34b6efa';
+import { text } from './theme.js?v=34b6efa';
+import { GRASS_SINK } from './actors.js?v=34b6efa';
 
 export const TOUR_WHO = [
   { key: 'girl', who: 'Girl' },

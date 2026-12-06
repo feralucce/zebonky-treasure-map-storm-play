@@ -7,10 +7,10 @@
 // before anything opens an email app), 'confirm' (load this save? it
 // replaces progress on this device), 'note' (a message and OK).
 
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { state } from '../state.js?v=198ea89';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=198ea89';
-import { qrModules, emailSave, pickSaveFile } from '../savecode.js?v=198ea89';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { state } from '../state.js?v=34b6efa';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
+import { qrModules, emailSave, pickSaveFile } from '../savecode.js?v=34b6efa';
 
 const CARD_W = 900;
 const CARD_H = 600;

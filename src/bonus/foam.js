@@ -25,13 +25,13 @@
 //   scored. One field per bonus level. Clear it and he leaves the pool and
 //   walks along the shore to the portal, off screen till then.
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=198ea89';
-import { MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { tierInfo, clock } from '../paws.js?v=198ea89';
-import { play } from '../actors.js?v=198ea89';
-import { audio } from '../audio.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { tierInfo, clock } from '../paws.js?v=34b6efa';
+import { play } from '../actors.js?v=34b6efa';
+import { audio } from '../audio.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
 
 const MATCH = 5;                      // this many connected break (the user; 6 until 2026-11-18)
 const PER_PUFF = 1 / 10;              // meter charge for each puff broken or fallen (provisional)
@@ -214,7 +214,7 @@ export function buildHud(scene) {
   btn.on('pointerup', up);
   btn.on('pointerout', up);
   fm.btn = btn;
-  fm.btnLabel = scene.add.text(MAP_W - 90, MAP_H - 182, 'X · K · F', text(15, '#ffffff', {
+  fm.btnLabel = scene.add.text(MAP_W - 90, MAP_H - 182, 'Space · X', text(15, '#ffffff', {
     backgroundColor: 'rgba(43,29,18,0.7)', padding: { x: 6, y: 2 },
   })).setOrigin(0.5, 0).setScrollFactor(0).setDepth(21).setAlpha(0.4).setVisible(!TOUCH_ONLY);
   refresh(fm);
@@ -679,7 +679,9 @@ export function update(scene, time) {
   const fm = scene.fm;
   const k = scene.keys;
   const f = F(scene);
-  fm.holdPower = k.X.isDown || k.K.isDown || k.F.isDown || !!scene.touch.blast;
+  // Space is Z power, Up throws (Chris, 2026-12-06; BonusRoom.js keeps Space
+  // off the jump keys in a Z meter room).
+  fm.holdPower = k.SPACE.isDown || k.X.isDown || k.K.isDown || k.F.isDown || !!scene.touch.blast;
   const s = scene.shaan;
   s.setOrigin(0.5, 0.62);
   if (!fm.moving) {

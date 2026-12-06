@@ -8,9 +8,9 @@
 // A new companion sparkles and fades in beside her; one she already has is
 // simply there when the level starts.
 
-import { BIOMES } from './data/world.js?v=198ea89';
-import { ARTSETS, texKey } from './data/artsets.js?v=198ea89';
-import { zebonkyArt, ensureAnims, faceArt, play, standOnFeet, crouchTime, FLY_ABOVE, layerFor, LAND_DEPTH } from './actors.js?v=198ea89';
+import { BIOMES } from './data/world.js?v=34b6efa';
+import { ARTSETS, texKey } from './data/artsets.js?v=34b6efa';
+import { zebonkyArt, ensureAnims, faceArt, play, standOnFeet, crouchTime, FLY_ABOVE, layerFor, LAND_DEPTH } from './actors.js?v=34b6efa';
 
 const TILE = 64;
 const SIZE = 64;           // px tall on screen (the picture)

@@ -2,24 +2,26 @@
 // from assets/svg/. Uses the level contract in levelApi.js, so the map,
 // quiz and save flow all work exactly as they will in the finished game.
 
-import { LEVELS, MAP_W, MAP_H } from '../data/world.js?v=198ea89';
-import { TILE, layoutFor } from '../data/levels.js?v=198ea89';
-import { state } from '../state.js?v=198ea89';
-import { COLORS, heading, text } from '../theme.js?v=198ea89';
-import { TOUCH_ONLY } from '../touch.js?v=198ea89';
-import { buildDpad } from '../dpad.js?v=198ea89';
-import { bonusRoomFor } from '../data/bonusRooms.js?v=198ea89';
-import { startQuiz, finishLevel, leaveLevel } from '../levelApi.js?v=198ea89';
-import { TERRAIN_SETS, texKey, pick, tileHash, solidRole, roleFiles, platformRole, BLOCKS, BLOCK_COLORS, BLOCKS_SKY } from '../data/artsets.js?v=198ea89';
-import { WildZebonky, GuideZebonky, zebonkyArt, ensureAnims, GRASS_SINK, LAND_DEPTH, WATER_DEPTH, layerFor } from '../actors.js?v=198ea89';
-import { makeNav } from '../pathing.js?v=198ea89';
-import { startQuestionRun } from '../data/questions.js?v=198ea89';
-import { audio, musicFor, musicButton, soundButton, fullscreenButton } from '../audio.js?v=198ea89';
-import { Companion } from '../companion.js?v=198ea89';
-import { startShowcase } from '../showcase.js?v=198ea89';
-import { startExplorerTour } from '../explorerTour.js?v=198ea89';
-import { addPortalWarp } from '../portalWarp.js?v=198ea89';
-import { LETTERS, lettersFound, findLetter, allLetters, clock } from '../paws.js?v=198ea89';
+import { LEVELS, MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
+import { TILE, layoutFor } from '../data/levels.js?v=34b6efa';
+import { state } from '../state.js?v=34b6efa';
+import { COLORS, heading, text } from '../theme.js?v=34b6efa';
+import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
+import { buildDpad } from '../dpad.js?v=34b6efa';
+import { bonusRoomFor } from '../data/bonusRooms.js?v=34b6efa';
+import { openRoom } from '../bonusCycle.js?v=34b6efa';
+import { addShimmer } from '../shimmer.js?v=34b6efa';
+import { startQuiz, finishLevel, leaveLevel } from '../levelApi.js?v=34b6efa';
+import { TERRAIN_SETS, texKey, pick, tileHash, solidRole, roleFiles, platformRole, BLOCKS, BLOCK_COLORS, BLOCKS_SKY } from '../data/artsets.js?v=34b6efa';
+import { WildZebonky, GuideZebonky, zebonkyArt, ensureAnims, GRASS_SINK, LAND_DEPTH, WATER_DEPTH, layerFor } from '../actors.js?v=34b6efa';
+import { makeNav } from '../pathing.js?v=34b6efa';
+import { startQuestionRun } from '../data/questions.js?v=34b6efa';
+import { audio, musicFor, musicButton, soundButton, fullscreenButton } from '../audio.js?v=34b6efa';
+import { Companion } from '../companion.js?v=34b6efa';
+import { startShowcase } from '../showcase.js?v=34b6efa';
+import { startExplorerTour } from '../explorerTour.js?v=34b6efa';
+import { addPortalWarp } from '../portalWarp.js?v=34b6efa';
+import { LETTERS, lettersFound, findLetter, allLetters, clock } from '../paws.js?v=34b6efa';
 
 // Walking (the user, 2026-10-25): she builds up to speed instead of
 // starting at full speed, and letting go she slides a little before
@@ -138,6 +140,12 @@ export class PlatformerScene extends Phaser.Scene {
     this.lastGrounded = 0;
     this.jumpPressedAt = -1000;
     this.touch = { left: false, right: false, jump: false };
+    // The bonus level door: only one level in each area has one now
+    // (src/bonusCycle.js), so a restart mustn't keep the last level's.
+    this.secret = null;
+    this.atSecret = false;
+    this.portalWarp = null;
+    this.bonusRoomKey = null;
   }
 
   create() {
@@ -495,7 +503,14 @@ export class PlatformerScene extends Phaser.Scene {
           // route show it; a test or demo always does. A purple block undressed.
           const pt = !this.blocks && this.art && this.art.portal;
           const pk = pt && texKey(this.artName, pt.file);
-          if (pk && this.textures.exists(pk)) {
+          // Which room it opens now (src/bonusCycle.js); a test opens the
+          // level's own. Shut: a faint wobble in the air, no portal, no way in
+          // (the user, 2026-12-06: "a weird distortion in the air, no portal").
+          this.bonusRoomKey = this.test ? null : openRoom(this.levelId);
+          const shut = !this.test && !this.bonusRoomKey;
+          if (shut) {
+            addShimmer(this, x, (r + 1) * TILE - 75, lvl.color || 0xffffff);
+          } else if (pk && this.textures.exists(pk)) {
             if (!this.anims.exists(pk)) {
               this.anims.create({ key: pk, frames: this.anims.generateFrameNumbers(pk, {}), frameRate: pt.fps, repeat: -1 });
             }
@@ -507,7 +522,7 @@ export class PlatformerScene extends Phaser.Scene {
           } else {
             this.secret = this.physics.add.staticImage(x, (r + 1) * TILE - 64, this.blockTexture('block-portal', 80, 128, 0x8a5cc2));
           }
-          this.secret.portal = true;
+          if (this.secret) this.secret.portal = true;
         } else if (ch === 'P') {
           start = { x, y };
         }
@@ -2433,7 +2448,7 @@ export class PlatformerScene extends Phaser.Scene {
       if (!secret && !this.test) state.completeLevel(this.levelId, kind);
       this.cameras.main.fadeOut(300, 43, 29, 18);
       this.cameras.main.once('camerafadeoutcomplete', () => {
-        if (secret && bonusRoomFor(this.levelId)) { this.enterBonusRoom([shade, msg, tap]); return; }
+        if (secret && (this.bonusRoomKey || bonusRoomFor(this.levelId))) { this.enterBonusRoom([shade, msg, tap]); return; }
         if (secret) this.scene.start('Bonus', { levelId: this.levelId, levelData, run });
         else this.scene.start('LevelEnd', { levelId: this.levelId, kind: 'normal', run, levelData });
       });
@@ -2450,7 +2465,7 @@ export class PlatformerScene extends Phaser.Scene {
   // sleeps while it plays, then wakes with her where the door was.
   enterBonusRoom(overlay) {
     this.bonusOverlay = overlay;
-    this.scene.launch('BonusRoom', { levelId: this.levelId, parentKey: this.scene.key });
+    this.scene.launch('BonusRoom', { levelId: this.levelId, roomKey: this.bonusRoomKey, parentKey: this.scene.key });
     this.scene.sleep();
   }
 
