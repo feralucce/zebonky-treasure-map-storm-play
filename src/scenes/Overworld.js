@@ -7,17 +7,17 @@
 // was answered (or a note says that's what earns it). A biome finished
 // before has an extra dot that leads back out to the whole map.
 
-import { LEVELS, PATHS, MAP_W, MAP_H, BIOMES, PLAY_BIOMES, biomeLevels } from '../data/world.js?v=34b6efa';
-import { state, pathKey } from '../state.js?v=34b6efa';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
-import { audio, fullscreenButton, musicButton } from '../audio.js?v=34b6efa';
-import { BUILD } from '../version.js?v=34b6efa';
-import { starsFor, rewardTotals } from '../rewards.js?v=34b6efa';
-import { totalPaws } from '../paws.js?v=34b6efa';
-import { showCompanionCard } from '../companionCard.js?v=34b6efa';
-import { showDifficultyMenu } from '../difficultyMenu.js?v=34b6efa';
-import { paintIn } from '../mapReveal.js?v=34b6efa';
-import { isDoorOpen } from '../bonusCycle.js?v=34b6efa';
+import { LEVELS, PATHS, MAP_W, MAP_H, BIOMES, PLAY_BIOMES, biomeLevels } from '../data/world.js?v=8a4f3ae';
+import { state, pathKey } from '../state.js?v=8a4f3ae';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=8a4f3ae';
+import { audio, fullscreenButton, musicButton } from '../audio.js?v=8a4f3ae';
+import { BUILD } from '../version.js?v=8a4f3ae';
+import { starsFor, rewardTotals } from '../rewards.js?v=8a4f3ae';
+import { totalPaws } from '../paws.js?v=8a4f3ae';
+import { showCompanionCard } from '../companionCard.js?v=8a4f3ae';
+import { showDifficultyMenu } from '../difficultyMenu.js?v=8a4f3ae';
+import { paintIn } from '../mapReveal.js?v=8a4f3ae';
+import { isDoorOpen } from '../bonusCycle.js?v=8a4f3ae';
 
 // A bonus door level's dot (the portal block's violet).
 const BONUS_DOT = 0x9b5fe0;

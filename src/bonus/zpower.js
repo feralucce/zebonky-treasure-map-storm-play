@@ -31,13 +31,13 @@
 // - A time limit (`timeLimit`, seconds, from make_surf_slope.py; Chris,
 //   2026-12-06): at zero the room ends where he is and the score stands.
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
-import { texKey } from '../data/artsets.js?v=34b6efa';
-import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
-import { tierInfo, clock } from '../paws.js?v=34b6efa';
-import { audio } from '../audio.js?v=34b6efa';
-import { COLORS, heading, text } from '../theme.js?v=34b6efa';
-import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=8a4f3ae';
+import { texKey } from '../data/artsets.js?v=8a4f3ae';
+import { MAP_W, MAP_H } from '../data/world.js?v=8a4f3ae';
+import { tierInfo, clock } from '../paws.js?v=8a4f3ae';
+import { audio } from '../audio.js?v=8a4f3ae';
+import { COLORS, heading, text } from '../theme.js?v=8a4f3ae';
+import { TOUCH_ONLY } from '../touch.js?v=8a4f3ae';
 
 // On a phone Z power is the star button (2026-11-20).
 const POWER_HINT = TOUCH_ONLY ? 'Tap the star for Z power!' : 'Tap Space for Z power!';

@@ -2,12 +2,12 @@
 // A wrong answer fades out and pops up the hint, and the child tries again
 // until they find it. The right answer saves the treasure.
 
-import { LEVELS, MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
-import { drawQuestion } from '../data/questions.js?v=34b6efa';
-import { state } from '../state.js?v=34b6efa';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
-import { audio } from '../audio.js?v=34b6efa';
-import { showCompanionCard } from '../companionCard.js?v=34b6efa';
+import { LEVELS, MAP_W, MAP_H } from '../data/world.js?v=8a4f3ae';
+import { drawQuestion } from '../data/questions.js?v=8a4f3ae';
+import { state } from '../state.js?v=8a4f3ae';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=8a4f3ae';
+import { audio } from '../audio.js?v=8a4f3ae';
+import { showCompanionCard } from '../companionCard.js?v=8a4f3ae';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 

@@ -5,12 +5,12 @@
 // so far, the rest are ready for layered art (hair, hat, outfit, shoes) and
 // say "Soon". The stand-ins carry a note that they are temporary.
 
-import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
-import { state } from '../state.js?v=34b6efa';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
-import { CHARACTERS, LOOK_SLOTS } from '../data/characters.js?v=34b6efa';
-import { audio } from '../audio.js?v=34b6efa';
-import { companionGrid } from '../companionPicker.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=8a4f3ae';
+import { state } from '../state.js?v=8a4f3ae';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=8a4f3ae';
+import { CHARACTERS, LOOK_SLOTS } from '../data/characters.js?v=8a4f3ae';
+import { audio } from '../audio.js?v=8a4f3ae';
+import { companionGrid } from '../companionPicker.js?v=8a4f3ae';
 
 const CARD_W = 980;
 const CARD_H = 640;

@@ -8,7 +8,8 @@
 // the player stands, every question answered right (one bit per question of
 // each biome's bank, for each difficulty), the Z paw prints (only the levels
 // that have any: which ZEBONKY letters are found, which paws are earned and
-// the best level and bonus room times, for each difficulty), and a check
+// the best level and bonus room times, for each difficulty), the bonus doors
+// (which bonus rooms are finished, which door is next), and a check
 // byte, so a damaged link is refused rather than loaded wrong. The QR code is
 // this link.
 //
@@ -20,10 +21,11 @@
 // reordered), or when more is packed in (the shop): old links then say so
 // instead of loading the wrong levels.
 
-import { LEVELS, PATHS, START_NODE, PLAY_BIOMES } from './data/world.js?v=34b6efa';
-import { state, pathKey } from './state.js?v=34b6efa';
-import { bankFor, questionKey } from './data/questions.js?v=34b6efa';
-import { LETTERS, FLAG_KEYS } from './paws.js?v=34b6efa';
+import { LEVELS, PATHS, START_NODE, PLAY_BIOMES } from './data/world.js?v=8a4f3ae';
+import { state, pathKey } from './state.js?v=8a4f3ae';
+import { bankFor, questionKey } from './data/questions.js?v=8a4f3ae';
+import { LETTERS, FLAG_KEYS } from './paws.js?v=8a4f3ae';
+import { BONUS_ORDER, roomOf } from './bonusCycle.js?v=8a4f3ae';
 
 // 3 added the answered questions; 4 the currency and its level rewards
 // (the user, 2026-10-30); 5 Z paw prints in their place (2026-11-05: no
@@ -31,8 +33,10 @@ import { LETTERS, FLAG_KEYS } from './paws.js?v=34b6efa';
 // (4's rewards as paws, its currency dropped). 6: Storm Canopy's five
 // levels and its question bank (2026-12-01); a link from before has the
 // 25 levels and five banks without them, and state.splitCanopy moves its
-// old Rainforest 5 (the Storm Canopy level then) to Canopy 1.
-const VERSION = 6;
+// old Rainforest 5 (the Storm Canopy level then) to Canopy 1. 7: the bonus
+// doors (2026-12-06): which bonus rooms are finished and which door is next
+// (bonusCycle.js); a link from before starts the doors from the beginning.
+const VERSION = 7;
 // Version 4's reward bits, in its order.
 const V4_KEYS = ['letters', 'nodamage', 'fed', 'questions', 'bonus', 'secret'];
 const BANDS = ['junior', 'explorer', 'pioneer'];
@@ -175,9 +179,32 @@ function readRewards(bytes, at, version) {
   return { rewardsBy, end: i };
 }
 
+// The bonus doors (version 7): one bit per bonus room finished, every area's
+// room 1 in BONUS_ORDER, then every area's room 2, ... room 5 (30 bits, four
+// bytes), then the byte for which door is next once the first time through
+// is done (bonusTurn, 0 to 29).
+const ROOM_KEYS = [1, 2, 3, 4, 5].flatMap((n) => BONUS_ORDER.map((b) => roomOf(b, n)));
+const DOOR_BYTES = Math.ceil(ROOM_KEYS.length / 8) + 1;
+const FIRST_TURN = BONUS_ORDER.length;
+
+function doorBytes(data) {
+  const done = data.bonusDone || {};
+  const out = new Array(DOOR_BYTES - 1).fill(0);
+  ROOM_KEYS.forEach((key, i) => { if (done[key]) out[i >> 3] |= 1 << (i & 7); });
+  out.push(typeof data.bonusTurn === 'number' ? data.bonusTurn : FIRST_TURN);
+  return out;
+}
+
+function readDoors(bytes) {
+  const bonusDone = {};
+  ROOM_KEYS.forEach((key, i) => { if ((bytes[i >> 3] >> (i & 7)) & 1) bonusDone[key] = true; });
+  const turn = bytes[DOOR_BYTES - 1];
+  return { bonusDone, bonusTurn: turn < BONUS_ORDER.length * 5 ? turn : FIRST_TURN };
+}
+
 export function packSave(data = state.data) {
   const at = Math.max(0, ORDER.indexOf(data.at)) | ((DIFF_CODE[data.difficulty] || 0) << 6);
-  const bytes = [VERSION, ...ORDER.map((id) => levelByte(data, id)), at, ...answeredBytes(data), ...rewardBytes(data)];
+  const bytes = [VERSION, ...ORDER.map((id) => levelByte(data, id)), at, ...answeredBytes(data), ...rewardBytes(data), ...doorBytes(data)];
   bytes.push(check(bytes));
   return toB64(bytes);
 }
@@ -186,16 +213,17 @@ export function packSave(data = state.data) {
 export function unpackSave(letters) {
   const bytes = letters && fromB64(String(letters));
   if (!bytes || bytes.length < 2) return { ok: false, reason: "That save link doesn't work." };
-  if (![2, 3, 4, 5, VERSION].includes(bytes[0])) return { ok: false, reason: 'That save is from another version of the game.' };
+  if (![2, 3, 4, 5, 6, VERSION].includes(bytes[0])) return { ok: false, reason: 'That save is from another version of the game.' };
   const ORDER = orderFor(bytes[0]);
   const biomes = biomesFor(bytes[0]);
   const tally = bytes[0] === 2 ? 0 : answeredBytes(state.blank(), biomes).length;
   const cut = { ok: false, reason: "That save link doesn't work. It may have been cut short." };
   if (check(bytes.slice(0, -1)) !== bytes[bytes.length - 1]) return cut;
   let rewards = null;
+  const doorLen = bytes[0] >= 7 ? DOOR_BYTES : 0;
   if (bytes[0] >= 4) {
     rewards = readRewards(bytes, 2 + ORDER.length + tally, bytes[0]);
-    if (!rewards || rewards.end !== bytes.length - 1) return cut;
+    if (!rewards || rewards.end !== bytes.length - 1 - doorLen) return cut;
   } else if (bytes.length !== ORDER.length + 3 + tally) return cut;
   const data = state.blank();
   ORDER.forEach((id, i) => {
@@ -216,6 +244,7 @@ export function unpackSave(letters) {
   data.difficulty = DIFF_OF[bytes[1 + ORDER.length] >> 6];
   if (tally) data.answered = readAnswered(bytes.slice(2 + ORDER.length, 2 + ORDER.length + tally), biomes);
   if (rewards) data.rewardsBy = rewards.rewardsBy;
+  if (doorLen) Object.assign(data, readDoors(bytes.slice(rewards.end, rewards.end + doorLen)));
   // An older link still has Storm Canopy as Rainforest 5 (state.splitCanopy).
   data.canopySplit = bytes[0] >= 6;
   return { ok: true, data };

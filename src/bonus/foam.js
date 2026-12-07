@@ -25,13 +25,13 @@
 //   scored. One field per bonus level. Clear it and he leaves the pool and
 //   walks along the shore to the portal, off screen till then.
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
-import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
-import { tierInfo, clock } from '../paws.js?v=34b6efa';
-import { play } from '../actors.js?v=34b6efa';
-import { audio } from '../audio.js?v=34b6efa';
-import { COLORS, heading, text } from '../theme.js?v=34b6efa';
-import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=8a4f3ae';
+import { MAP_W, MAP_H } from '../data/world.js?v=8a4f3ae';
+import { tierInfo, clock } from '../paws.js?v=8a4f3ae';
+import { play } from '../actors.js?v=8a4f3ae';
+import { audio } from '../audio.js?v=8a4f3ae';
+import { COLORS, heading, text } from '../theme.js?v=8a4f3ae';
+import { TOUCH_ONLY } from '../touch.js?v=8a4f3ae';
 
 const MATCH = 5;                      // this many connected break (the user; 6 until 2026-11-18)
 const PER_PUFF = 1 / 10;              // meter charge for each puff broken or fallen (provisional)

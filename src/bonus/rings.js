@@ -26,14 +26,14 @@
 //   room ends where she is and the sparkles stand, with a bronze (the user:
 //   "Room ends, score kept").
 
-import { ZMeter, SEGMENTS } from '../zmeter.js?v=34b6efa';
-import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
-import { texKey } from '../data/artsets.js?v=34b6efa';
-import { tierInfo, clock } from '../paws.js?v=34b6efa';
-import { zebonkyArt, ensureAnims, play, faceArt, FEET_ROW } from '../actors.js?v=34b6efa';
-import { audio } from '../audio.js?v=34b6efa';
-import { COLORS, heading, text } from '../theme.js?v=34b6efa';
-import { TOUCH_ONLY } from '../touch.js?v=34b6efa';
+import { ZMeter, SEGMENTS } from '../zmeter.js?v=8a4f3ae';
+import { MAP_W, MAP_H } from '../data/world.js?v=8a4f3ae';
+import { texKey } from '../data/artsets.js?v=8a4f3ae';
+import { tierInfo, clock } from '../paws.js?v=8a4f3ae';
+import { zebonkyArt, ensureAnims, play, faceArt, FEET_ROW } from '../actors.js?v=8a4f3ae';
+import { audio } from '../audio.js?v=8a4f3ae';
+import { COLORS, heading, text } from '../theme.js?v=8a4f3ae';
+import { TOUCH_ONLY } from '../touch.js?v=8a4f3ae';
 
 export const owns = true;
 

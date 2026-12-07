@@ -16,9 +16,9 @@
 //
 // "Finished" is the end card of a room, through its door or when its time
 // runs out (the score stands); falling out of an older room isn't.
-import { state } from './state.js?v=34b6efa';
-import { LEVELS, BONUS_DOOR_LEVEL } from './data/world.js?v=34b6efa';
-import { DOOR_SETS } from './data/bonusRooms.js?v=34b6efa';
+import { state } from './state.js?v=8a4f3ae';
+import { LEVELS, BONUS_DOOR_LEVEL } from './data/world.js?v=8a4f3ae';
+import { DOOR_SETS } from './data/bonusRooms.js?v=8a4f3ae';
 
 // The areas in the order they're played: the cove, the rainforest, the
 // canopy, then the three the canopy opens (in the map's order).

@@ -7,10 +7,10 @@
 // before anything opens an email app), 'confirm' (load this save? it
 // replaces progress on this device), 'note' (a message and OK).
 
-import { MAP_W, MAP_H } from '../data/world.js?v=34b6efa';
-import { state } from '../state.js?v=34b6efa';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
-import { qrModules, emailSave, pickSaveFile } from '../savecode.js?v=34b6efa';
+import { MAP_W, MAP_H } from '../data/world.js?v=8a4f3ae';
+import { state } from '../state.js?v=8a4f3ae';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=8a4f3ae';
+import { qrModules, emailSave, pickSaveFile } from '../savecode.js?v=8a4f3ae';
 
 const CARD_W = 900;
 const CARD_H = 600;
@@ -119,10 +119,11 @@ export class SaveMenuScene extends Phaser.Scene {
   build_confirm() {
     const d = this.loadData;
     const cleared = Object.values(d.cleared || {}).filter((c) => c && (c.normal || c.secret)).length;
-    const bonus = Object.values(d.cleared || {}).filter((c) => c && c.secret).length;
+    // Bonus levels finished through the doors (bonusCycle.js, 2026-12-06).
+    const bonus = Object.keys(d.bonusDone || {}).length;
     this.title('Load this saved game?', 'It replaces the progress on this device.');
     this.add_(this.add.text(MAP_W / 2, MAP_H / 2 - 10,
-      `Levels cleared: ${cleared}\nBonus level doors found: ${bonus}`, text(26, COLORS.inkCss, { align: 'center' })).setOrigin(0.5));
+      `Levels cleared: ${cleared}\nBonus levels finished: ${bonus}`, text(26, COLORS.inkCss, { align: 'center' })).setOrigin(0.5));
     const by = this.y0 + CARD_H - 100;
     this.button(MAP_W / 2 - 160, by, 'Yes, load it', () => this.loadSave(d), { width: 260 });
     this.plainButton(MAP_W / 2 + 160, by, 'No', () => this.close(), { width: 200 });

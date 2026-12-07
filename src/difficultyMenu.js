@@ -4,11 +4,11 @@
 // (data/difficulty.js `about`). "Play this way" chooses it; Done or Escape
 // closes the screen.
 
-import { MAP_W, MAP_H } from './data/world.js?v=34b6efa';
-import { DIFFICULTIES } from './data/difficulty.js?v=34b6efa';
-import { state } from './state.js?v=34b6efa';
-import { COLORS, heading, text, makeButton } from './theme.js?v=34b6efa';
-import { audio } from './audio.js?v=34b6efa';
+import { MAP_W, MAP_H } from './data/world.js?v=8a4f3ae';
+import { DIFFICULTIES } from './data/difficulty.js?v=8a4f3ae';
+import { state } from './state.js?v=8a4f3ae';
+import { COLORS, heading, text, makeButton } from './theme.js?v=8a4f3ae';
+import { audio } from './audio.js?v=8a4f3ae';
 
 export function showDifficultyMenu(scene, onClose) {
   const layer = scene.add.container(0, 0).setDepth(60);

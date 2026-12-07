@@ -9,12 +9,12 @@
 //        questions, hasCrates, bonus, hasBonus }
 //   levelData: set for a test run, to play it again
 
-import { MAP_W, MAP_H, LEVELS } from '../data/world.js?v=34b6efa';
-import { timesFor } from '../data/levelTimes.js?v=34b6efa';
-import { state } from '../state.js?v=34b6efa';
-import { COLORS, heading, text, makeButton } from '../theme.js?v=34b6efa';
-import { LETTERS, AWARDS, earn, held, lettersFound, allLetters, timeTier, tierInfo, clock, pawCard } from '../paws.js?v=34b6efa';
-import { audio } from '../audio.js?v=34b6efa';
+import { MAP_W, MAP_H, LEVELS } from '../data/world.js?v=8a4f3ae';
+import { timesFor } from '../data/levelTimes.js?v=8a4f3ae';
+import { state } from '../state.js?v=8a4f3ae';
+import { COLORS, heading, text, makeButton } from '../theme.js?v=8a4f3ae';
+import { LETTERS, AWARDS, earn, held, lettersFound, allLetters, timeTier, tierInfo, clock, pawCard } from '../paws.js?v=8a4f3ae';
+import { audio } from '../audio.js?v=8a4f3ae';
 
 export class LevelEndScene extends Phaser.Scene {
   constructor() {

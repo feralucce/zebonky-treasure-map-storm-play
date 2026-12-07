@@ -8,9 +8,9 @@
 // apps. Each slot's position is stored in the <metadata> block, so a
 // painted sheet can be cut back into an art set later.
 
-import { TILE_PX as TILE } from './legend.js?v=34b6efa';
-import { solidRole, platformRole } from '../src/data/artsets.js?v=34b6efa';
-import { MAP_W, MAP_H } from '../src/data/world.js?v=34b6efa';
+import { TILE_PX as TILE } from './legend.js?v=8a4f3ae';
+import { solidRole, platformRole } from '../src/data/artsets.js?v=8a4f3ae';
+import { MAP_W, MAP_H } from '../src/data/world.js?v=8a4f3ae';
 
 const SOLID = '#sR';
 const FONT = 'Nunito, Arial, sans-serif';
